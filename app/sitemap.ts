@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/daily-secret-question",
     "/next-hug",
+    "/open-when",
+    "/couple-escape-room",
     "/games",
     "/photo-booth",
     "/days-together",

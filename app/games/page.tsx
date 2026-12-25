@@ -645,6 +645,7 @@ export default function GamesPage() {
           Couple Puzzle Spotlight
       =================================================== */}
 
+      <div className="container"><Link className="btn-primary" href="/couple-escape-room">Play The Last Lighthouse · 2-player escape room →</Link></div>
       <CouplePuzzlePromo context="games" />
 
 

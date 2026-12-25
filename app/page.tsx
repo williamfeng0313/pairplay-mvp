@@ -19,6 +19,8 @@ export default function HomePage() {
       <nav aria-label="For couples apart" className={"container "+together.links}>
         <Link href="/daily-secret-question">Daily Secret Question →<span>Answer separately. Open both replies together.</span></Link>
         <Link href="/next-hug">Our Next Hug →<span>Share a countdown to your next visit, in both time zones.</span></Link>
+        <Link href="/open-when">Open When Letters →<span>Seal a note for a hard day or a future date.</span></Link>
+        <Link href="/couple-escape-room">Couple Escape Room →<span>Two phones, five locks. Bring the lighthouse back to life.</span></Link>
       </nav>
       <HomeGamesSection />
 

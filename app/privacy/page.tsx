@@ -140,6 +140,8 @@ export default function PrivacyPage() {
               designed to expire, and expired room records
               may be removed from the service.
             </p>
+            <h3>Open When Letters and Couple Escape Room</h3>
+            <p>Letter text is encrypted in your browser. The key travels in the link fragment. Anyone with the complete link can open the letter after unlock. We store the encrypted message, selected occasion and timing in Cloudflare D1. Access expires 30 days after unlock. Escape rooms store hashed player keys, puzzle progress and times for 24 hours. A random player key stays in your browser. Expired entries are removed when another letter or room is created.</p>
             <h3>Daily Secret Question and Our Next Hug</h3>
             <p>Daily questions and replies are stored on Cloudflare D1, accessible for 48 hours and cleared when new rounds are created after expiry. Replies are not end-to-end encrypted. A random browser key and your latest round reference are stored locally. Anyone with an unclaimed invitation can submit the second answer and see both replies. Share privately. Clearing site data removes your access. Countdown dates are saved locally and included in links you choose to share.
             </p>
