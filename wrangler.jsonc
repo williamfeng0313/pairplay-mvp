@@ -6,6 +6,7 @@
     "nodejs_compat",
     "global_fetch_strictly_public"
   ],
+  "d1_databases": [{ "binding":"DAILY_DB", "database_name":"twolumi-daily", "database_id":"3d5d19a6-b878-4cde-8317-70edbacaf4a0" }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

@@ -1,3 +1,4 @@
+import together from "./together.module.css";
 import HomeHero from "@/components/HomeHero";
 import GameCard from "@/components/GameCard";
 import AdSlot from "@/components/AdSlot";
@@ -15,6 +16,10 @@ export default function HomePage() {
 
       <HomeSearch />
 
+      <nav aria-label="For couples apart" className={"container "+together.links}>
+        <Link href="/daily-secret-question">Daily Secret Question →<span>Answer separately. Open both replies together.</span></Link>
+        <Link href="/next-hug">Our Next Hug →<span>Share a countdown to your next visit, in both time zones.</span></Link>
+      </nav>
       <HomeGamesSection />
 
       {/* Today's Question */}
