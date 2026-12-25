@@ -18,7 +18,7 @@ export type RateLimitResult = {
 /* =========================================================
    Client IP
 
-   Vercel provides x-forwarded-for for the public client IP.
+   Cloudflare provides cf-connecting-ip for the public client IP.
 ========================================================= */
 
 function getClientIp(
@@ -26,7 +26,7 @@ function getClientIp(
 ) {
   const forwardedFor =
     request.headers.get(
-      "x-forwarded-for"
+      "cf-connecting-ip"
     );
 
   if (forwardedFor) {
@@ -102,14 +102,14 @@ export async function consumeRateLimit(
 
      Do NOT rate-limit localhost.
 
-     VERCEL_ENV:
+     TWOLUMI_ENV:
      production → real website
      preview    → preview
      undefined  → localhost
   ======================================================= */
 
   if (
-    process.env.VERCEL_ENV !==
+    process.env.TWOLUMI_ENV !==
     "production"
   ) {
     return {

@@ -11,10 +11,12 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.2",
     "@next/third-parties": "^16.3.2",
+    "@opennextjs/cloudflare": "^1.21.1",
     "@supabase/supabase-js": "^2.112.4",
-    "next": "15.5.18",
+    "next": "^15.5.31",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "wrangler": "^4.176.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

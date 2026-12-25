@@ -1,0 +1,52 @@
+name: Publish TwoLumi
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: twolumi-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build OpenNext
+        run: npx --no-install opennextjs-cloudflare build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      - name: Validate bundle
+        run: npx --no-install wrangler deploy --dry-run
+      - name: Deploy to existing Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: '333e7f1de0666a8ee575d01bb17d12b0'
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN in repository Actions secrets and re-run this workflow."
+            exit 1
+          fi
+          npx --no-install wrangler deploy --keep-vars
+      - name: Check public pages
+        run: |
+          for url in https://twolumi.com/ https://www.twolumi.com/ https://twolumi.com/sitemap.xml; do
+            curl --retry 4 --max-time 20 -fsSL "$url" -o /dev/null
+          done
+
