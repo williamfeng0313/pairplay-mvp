@@ -1,3 +1,4 @@
+import DateClock from "@/components/DateClock";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -329,6 +330,7 @@ export default function LongDistanceDateIdeasPage() {
             RANDOM GENERATOR
         ================================================= */}
 
+        <DateClock />
         <RandomDateIdea />
 
         {/* =================================================
