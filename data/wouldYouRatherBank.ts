@@ -305,4 +305,304 @@ export type WouldYouRatherQuestion = {
       a: "Relive your happiest day together",
       b: "See your happiest future day together",
     },
-  ];
+  {
+    "id": 61,
+    "a": "Get a photo of the view from their window every morning",
+    "b": "Get a voice note about their day every night"
+  },
+  {
+    "id": 62,
+    "a": "Spend your ten free minutes on a call now",
+    "b": "Save them for a bedtime story later"
+  },
+  {
+    "id": 63,
+    "a": "Know when the next visit is but wait longer",
+    "b": "Keep the date open for a chance to meet sooner"
+  },
+  {
+    "id": 64,
+    "a": "Meet halfway in a new town",
+    "b": "Visit the neighborhood where they grew up"
+  },
+  {
+    "id": 65,
+    "a": "Split travel costs equally",
+    "b": "Split travel costs according to income"
+  },
+  {
+    "id": 66,
+    "a": "Take a cheap flight with two stops",
+    "b": "Pay more to get an extra evening together"
+  },
+  {
+    "id": 67,
+    "a": "Spend your first reunion day alone together",
+    "b": "Join their friends for a welcome dinner"
+  },
+  {
+    "id": 68,
+    "a": "Plan the last hour of a visit",
+    "b": "Leave your goodbye unplanned"
+  },
+  {
+    "id": 69,
+    "a": "Keep a countdown on your phone",
+    "b": "Cross off each week on a paper calendar"
+  },
+  {
+    "id": 70,
+    "a": "Have one long visit each season",
+    "b": "Have a quick visit every month"
+  },
+  {
+    "id": 71,
+    "a": "Talk through a disagreement by voice",
+    "b": "Write first and call once you both feel ready"
+  },
+  {
+    "id": 72,
+    "a": "Receive reassurance in words",
+    "b": "See one specific promise kept"
+  },
+  {
+    "id": 73,
+    "a": "Hear advice when you feel stuck",
+    "b": "Have someone listen without fixing it"
+  },
+  {
+    "id": 74,
+    "a": "Ask for a quiet evening directly",
+    "b": "Agree on a little signal for low energy"
+  },
+  {
+    "id": 75,
+    "a": "Share a worry while it is still messy",
+    "b": "Take a walk first to sort out your thoughts"
+  },
+  {
+    "id": 76,
+    "a": "Get a warm apology straight away",
+    "b": "Get a considered apology the next morning"
+  },
+  {
+    "id": 77,
+    "a": "Make a plan for busy weeks",
+    "b": "Decide how often to call each day"
+  },
+  {
+    "id": 78,
+    "a": "Know the small thing that annoyed them",
+    "b": "Know the small thing they were grateful for"
+  },
+  {
+    "id": 79,
+    "a": "Talk about money on a walk",
+    "b": "Make a budget together over breakfast"
+  },
+  {
+    "id": 80,
+    "a": "Protect a weekly date from interruptions",
+    "b": "Keep a flexible evening open for surprises"
+  },
+  {
+    "id": 81,
+    "a": "Record a cooking show from two kitchens",
+    "b": "Host a radio show from two bedrooms"
+  },
+  {
+    "id": 82,
+    "a": "Swap grocery lists for a day",
+    "b": "Swap morning routines for a day"
+  },
+  {
+    "id": 83,
+    "a": "Draw each other without looking at the paper",
+    "b": "Describe each other using only weather forecasts"
+  },
+  {
+    "id": 84,
+    "a": "Run a tiny bookstore together",
+    "b": "Run a midnight breakfast counter together"
+  },
+  {
+    "id": 85,
+    "a": "Give your relationship a theme tune",
+    "b": "Design a flag for your household"
+  },
+  {
+    "id": 86,
+    "a": "Be interviewed by your future pet",
+    "b": "Have your houseplants narrate a date"
+  },
+  {
+    "id": 87,
+    "a": "Build a blanket fort on camera",
+    "b": "Put on a puppet show with socks"
+  },
+  {
+    "id": 88,
+    "a": "Trade accents for one sentence",
+    "b": "Trade signature facial expressions for one photo"
+  },
+  {
+    "id": 89,
+    "a": "Have a private holiday with a ridiculous name",
+    "b": "Invent a sport only the two of you play"
+  },
+  {
+    "id": 90,
+    "a": "Race to find the oldest thing in your room",
+    "b": "Race to find the oddest thing in your fridge"
+  },
+  {
+    "id": 91,
+    "a": "Get a postcard from every trip",
+    "b": "Collect a sound from every place you visit"
+  },
+  {
+    "id": 92,
+    "a": "Share one notebook mailed back and forth",
+    "b": "Keep a joint album with one picture a week"
+  },
+  {
+    "id": 93,
+    "a": "Save your first awkward message",
+    "b": "Save the first time you made them laugh"
+  },
+  {
+    "id": 94,
+    "a": "Revisit where you first met for one hour",
+    "b": "Recreate your first long conversation somewhere new"
+  },
+  {
+    "id": 95,
+    "a": "Keep a jar of tiny wins",
+    "b": "Make a map of meaningful places"
+  },
+  {
+    "id": 96,
+    "a": "See a photo of their childhood desk",
+    "b": "Read a page of their childhood wish list"
+  },
+  {
+    "id": 97,
+    "a": "Hear their version of your first meeting",
+    "b": "Hear what they told a friend afterward"
+  },
+  {
+    "id": 98,
+    "a": "Frame a train ticket",
+    "b": "Frame a handwritten recipe"
+  },
+  {
+    "id": 99,
+    "a": "Make a yearly video for your future selves",
+    "b": "Write one letter to open in five years"
+  },
+  {
+    "id": 100,
+    "a": "Keep one shared tradition unchanged",
+    "b": "Reinvent your anniversary each year"
+  },
+  {
+    "id": 101,
+    "a": "Try a month in their city before moving",
+    "b": "Try a neutral city together first"
+  },
+  {
+    "id": 102,
+    "a": "Have separate desks in the same room",
+    "b": "Have separate work rooms and meet for lunch"
+  },
+  {
+    "id": 103,
+    "a": "Live near friends in a smaller place",
+    "b": "Have a guest room farther out"
+  },
+  {
+    "id": 104,
+    "a": "Learn their language through films",
+    "b": "Learn it by cooking with their family"
+  },
+  {
+    "id": 105,
+    "a": "Pick furniture one piece at a time",
+    "b": "Make every home decision together in one weekend"
+  },
+  {
+    "id": 106,
+    "a": "Reserve Sunday for shared plans",
+    "b": "Keep Sunday completely unscheduled"
+  },
+  {
+    "id": 107,
+    "a": "Trade chores every week",
+    "b": "Keep the chores each of you minds least"
+  },
+  {
+    "id": 108,
+    "a": "Start a savings fund for a visit",
+    "b": "Start a fund for your first shared home"
+  },
+  {
+    "id": 109,
+    "a": "Try living together during a normal workweek",
+    "b": "Take a longer holiday together first"
+  },
+  {
+    "id": 110,
+    "a": "Plan the next six months in detail",
+    "b": "Choose one milestone and work backward"
+  },
+  {
+    "id": 111,
+    "a": "Share a silent study call",
+    "b": "Send progress updates during breaks"
+  },
+  {
+    "id": 112,
+    "a": "Choose a mystery ingredient for their dinner",
+    "b": "Choose a five-minute detour for their walk"
+  },
+  {
+    "id": 113,
+    "a": "Explore a virtual museum with no guide",
+    "b": "Take turns giving each other a tour"
+  },
+  {
+    "id": 114,
+    "a": "Find the same color on separate walks",
+    "b": "Find the same shape in different rooms"
+  },
+  {
+    "id": 115,
+    "a": "Go to separate cafés with the same book",
+    "b": "Order the same dessert and compare it on video"
+  },
+  {
+    "id": 116,
+    "a": "Watch a sunrise together on their clock",
+    "b": "Watch a sunset together on yours"
+  },
+  {
+    "id": 117,
+    "a": "Send a three-word review of every meal",
+    "b": "Send a doodle of the best moment each day"
+  },
+  {
+    "id": 118,
+    "a": "Learn one dance move from each other",
+    "b": "Teach each other a useful shortcut"
+  },
+  {
+    "id": 119,
+    "a": "Pick the ending to their bedtime story",
+    "b": "Choose the opening scene of their dream trip"
+  },
+  {
+    "id": 120,
+    "a": "Spend a date making something useful",
+    "b": "Spend a date making something hilariously bad"
+  },
+];

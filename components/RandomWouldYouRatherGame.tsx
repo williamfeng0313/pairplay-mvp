@@ -25,10 +25,10 @@ const SOLO_QUESTION_COUNT = 16;
 /*
  * Fisher-Yates shuffle
  */
-function createRandomQuestions():
+function createRandomQuestions(previous: WouldYouRatherQuestion[] = []):
   WouldYouRatherQuestion[] {
   const questions = [
-    ...wouldYouRatherBank,
+    ...wouldYouRatherBank.filter(q => !previous.some(last => last.id === q.id)),
   ];
 
   for (
@@ -114,7 +114,7 @@ export default function RandomWouldYouRatherGame() {
           previous.key + 1,
 
         questions:
-          createRandomQuestions(),
+          createRandomQuestions(previous.questions),
       })
     );
 
@@ -166,7 +166,7 @@ export default function RandomWouldYouRatherGame() {
         <p>
           TwoLumi randomly selects
           16 questions from our
-          60-question couples question
+          120-question couples question
           bank every time you play.
           Take turns choosing, compare
           your answers, and shuffle a

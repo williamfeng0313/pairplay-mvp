@@ -10,7 +10,7 @@ export const games: Game[] = [
   {
     title: "Would You Rather",
     href: "/would-you-rather-questions-for-couples",
-    description: "60 fun questions",
+    description: "120 fun questions",
     emoji: "♥",
     iconClass: "icon-pink"
   },

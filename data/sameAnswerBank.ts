@@ -413,4 +413,334 @@ export const sameAnswerBank:
       "Things we built together",
     ],
   },
+  {
+    "id": "sa_031",
+    "category": "fun",
+    "question": "Our video call freezes. Which face gets stuck?",
+    "options": [
+      "Mid-yawn",
+      "Raised eyebrow",
+      "Kiss face",
+      "Mouth full"
+    ]
+  },
+  {
+    "id": "sa_032",
+    "category": "fun",
+    "question": "Name the villain of our love story.",
+    "options": [
+      "Weak Wi-Fi",
+      "Alarm clock",
+      "Airport queue",
+      "Low battery"
+    ]
+  },
+  {
+    "id": "sa_033",
+    "category": "fun",
+    "question": "Our pet takes over date night. What happens first?",
+    "options": [
+      "Snack theft",
+      "Camera bump",
+      "Loud commentary",
+      "Instant nap"
+    ]
+  },
+  {
+    "id": "sa_034",
+    "category": "fun",
+    "question": "Which object becomes our imaginary mascot?",
+    "options": [
+      "Lost sock",
+      "Tea mug",
+      "Tiny spoon",
+      "Wobbly chair"
+    ]
+  },
+  {
+    "id": "sa_035",
+    "category": "fun",
+    "question": "We invent a holiday. What gets celebrated?",
+    "options": [
+      "Inside jokes",
+      "Sleeping in",
+      "Bad drawings",
+      "Leftovers"
+    ]
+  },
+  {
+    "id": "sa_036",
+    "category": "everyday",
+    "question": "A meeting runs late. What message helps most?",
+    "options": [
+      "New call time",
+      "Voice hug",
+      "Quick apology",
+      "Funny selfie"
+    ]
+  },
+  {
+    "id": "sa_037",
+    "category": "everyday",
+    "question": "Pick a sound that feels like home.",
+    "options": [
+      "Boiling kettle",
+      "Turning key",
+      "Soft footsteps",
+      "Rain on glass"
+    ]
+  },
+  {
+    "id": "sa_038",
+    "category": "everyday",
+    "question": "We have five quiet minutes together. What do we do?",
+    "options": [
+      "Stretch",
+      "Share a win",
+      "Sip tea",
+      "Sit in silence"
+    ]
+  },
+  {
+    "id": "sa_039",
+    "category": "everyday",
+    "question": "Which ordinary moment would we stream live?",
+    "options": [
+      "Making lunch",
+      "Walking home",
+      "Watering plants",
+      "Folding clothes"
+    ]
+  },
+  {
+    "id": "sa_040",
+    "category": "everyday",
+    "question": "Pick a tiny sign that says I miss you.",
+    "options": [
+      "Moon photo",
+      "One emoji",
+      "Song title",
+      "Old snapshot"
+    ]
+  },
+  {
+    "id": "sa_041",
+    "category": "food",
+    "question": "Our flight lands at midnight. Pick our first bite.",
+    "options": [
+      "Hot noodles",
+      "Toast",
+      "Street tacos",
+      "Cold pizza"
+    ]
+  },
+  {
+    "id": "sa_042",
+    "category": "food",
+    "question": "We open a café. What sells out first?",
+    "options": [
+      "Cinnamon rolls",
+      "Iced coffee",
+      "Egg sandwiches",
+      "Fruit tarts"
+    ]
+  },
+  {
+    "id": "sa_043",
+    "category": "food",
+    "question": "Which ingredient ruins our blind taste test?",
+    "options": [
+      "Chili",
+      "Lemon",
+      "Garlic",
+      "Cinnamon"
+    ]
+  },
+  {
+    "id": "sa_044",
+    "category": "food",
+    "question": "Choose a cooking challenge for two kitchens.",
+    "options": [
+      "One pan",
+      "Five ingredients",
+      "No measuring",
+      "All one color"
+    ]
+  },
+  {
+    "id": "sa_045",
+    "category": "food",
+    "question": "What do we save the last piece of for each other?",
+    "options": [
+      "Mango",
+      "Cheesecake",
+      "Garlic bread",
+      "Dumplings"
+    ]
+  },
+  {
+    "id": "sa_046",
+    "category": "date",
+    "question": "Our date gets rained out. Where do we hide?",
+    "options": [
+      "Library",
+      "Arcade",
+      "Bakery",
+      "Cinema"
+    ]
+  },
+  {
+    "id": "sa_047",
+    "category": "date",
+    "question": "We have no money for a date. Pick a mission.",
+    "options": [
+      "Photo hunt",
+      "Home concert",
+      "Balcony picnic",
+      "Story swap"
+    ]
+  },
+  {
+    "id": "sa_048",
+    "category": "date",
+    "question": "Which date needs a timer?",
+    "options": [
+      "Speed sketch",
+      "Kitchen race",
+      "Trivia duel",
+      "Room hunt"
+    ]
+  },
+  {
+    "id": "sa_049",
+    "category": "date",
+    "question": "Pick a surprise to reveal on camera.",
+    "options": [
+      "New haircut",
+      "Handmade sign",
+      "Favorite snack",
+      "Matching outfit"
+    ]
+  },
+  {
+    "id": "sa_050",
+    "category": "date",
+    "question": "Our call ends in one minute. How do we sign off?",
+    "options": [
+      "Secret phrase",
+      "Countdown kiss",
+      "Tomorrow’s plan",
+      "Silly wave"
+    ]
+  },
+  {
+    "id": "sa_051",
+    "category": "travel",
+    "question": "What do we forget to pack for a reunion?",
+    "options": [
+      "Charger",
+      "Toothpaste",
+      "Pajamas",
+      "Umbrella"
+    ]
+  },
+  {
+    "id": "sa_052",
+    "category": "travel",
+    "question": "We have a four-hour layover. Pick a spot.",
+    "options": [
+      "Window seats",
+      "Food court",
+      "Bookshop",
+      "Quiet lounge"
+    ]
+  },
+  {
+    "id": "sa_053",
+    "category": "travel",
+    "question": "Which moment gets the first photo?",
+    "options": [
+      "Departure gate",
+      "First hug",
+      "First meal",
+      "Hotel view"
+    ]
+  },
+  {
+    "id": "sa_054",
+    "category": "travel",
+    "question": "A train is delayed. What saves the mood?",
+    "options": [
+      "Cards",
+      "Shared earbuds",
+      "Pastries",
+      "People watching"
+    ]
+  },
+  {
+    "id": "sa_055",
+    "category": "travel",
+    "question": "Pick a souvenir that fits in a pocket.",
+    "options": [
+      "Pressed leaf",
+      "Ticket stub",
+      "Tiny magnet",
+      "Local coin"
+    ]
+  },
+  {
+    "id": "sa_056",
+    "category": "future",
+    "question": "What gets unpacked first in our shared home?",
+    "options": [
+      "Bedding",
+      "Speakers",
+      "Mugs",
+      "Plants"
+    ]
+  },
+  {
+    "id": "sa_057",
+    "category": "future",
+    "question": "Our first shared calendar reminder is for what?",
+    "options": [
+      "Rent",
+      "Date night",
+      "Watering plants",
+      "Calling family"
+    ]
+  },
+  {
+    "id": "sa_058",
+    "category": "future",
+    "question": "Which lesson do we sign up for together?",
+    "options": [
+      "Pottery",
+      "First aid",
+      "Sign language",
+      "Woodwork"
+    ]
+  },
+  {
+    "id": "sa_059",
+    "category": "future",
+    "question": "Pick our future kitchen rule.",
+    "options": [
+      "Music on",
+      "Phones away",
+      "Cook together",
+      "Chef never cleans"
+    ]
+  },
+  {
+    "id": "sa_060",
+    "category": "future",
+    "question": "What goes on our first fridge door?",
+    "options": [
+      "Trip map",
+      "Photo strip",
+      "Meal plan",
+      "Love note"
+    ]
+  },
 ];

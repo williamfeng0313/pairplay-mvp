@@ -25,10 +25,10 @@ import {
 export const metadata:
   Metadata = {
   title:
-    "60 Would You Rather Questions for Couples | Free Online Game",
+    "120 Would You Rather Questions for Couples | Free Online Game",
 
   description:
-    "Play 60 fun Would You Rather questions for couples. Try a random online game on one device or create a private room and play together.",
+    "Play 120 fun Would You Rather questions for couples. Try a random online game on one device or create a private room and play together.",
 
   alternates: {
     canonical:
@@ -37,7 +37,7 @@ export const metadata:
 
   openGraph: {
     title:
-      "60 Would You Rather Questions for Couples | TwoLumi",
+      "120 Would You Rather Questions for Couples | TwoLumi",
 
     description:
       "Fun Would You Rather questions for couples. Play on one device or create a private TwoLumi room and reveal your answers together.",
@@ -86,7 +86,7 @@ const faqItems = [
       "How many questions are in the TwoLumi Would You Rather game?",
 
     answer:
-      "The current TwoLumi question bank contains 60 Would You Rather questions for couples. The solo game randomly selects 16 questions per session, while a multiplayer room uses 12 questions per game.",
+      "The current TwoLumi question bank contains 120 Would You Rather questions for couples. The solo game randomly selects 16 questions per session, while a multiplayer room uses 12 questions per game.",
   },
 
   {
@@ -139,7 +139,7 @@ export default function Page() {
     <GamePageLayout
       kicker="Couple Game"
       title="Would You Rather Questions for Couples"
-      description="Pick a side, compare answers, and discover the funny little differences between you with 60 fun Would You Rather questions made for couples."
+      description="Pick a side, compare answers, and discover the funny little differences between you with 120 fun Would You Rather questions made for couples."
     >
 
       {/* ==============================
@@ -219,7 +219,7 @@ export default function Page() {
               Use the random game
               below. TwoLumi selects
               16 questions from the
-              full 60-question bank
+              full 120-question bank
               each time you play.
             </p>
           </div>
@@ -289,7 +289,7 @@ export default function Page() {
           </div>
 
           <h2>
-            60 Would You Rather Questions for Couples
+            120 Would You Rather Questions for Couples
           </h2>
 
           <p>

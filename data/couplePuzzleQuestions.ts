@@ -401,4 +401,228 @@ export const couplePuzzleQuestions:
     explanation:
       "A video call combines live audio and video so two people can see and hear each other in real time.",
   },
+  {
+    "id": "cp-17",
+    "category": "Long Distance",
+    "hostClue": "I can start a call from 18:00 through 20:00 UTC, inclusive.",
+    "guestClue": "I can only start on a half hour, before 19:00 UTC.",
+    "options": [
+      "17:30",
+      "18:30",
+      "19:00",
+      "20:30"
+    ],
+    "correctAnswer": "1",
+    "explanation": "18:30 is the only half hour inside the window and before 19:00."
+  },
+  {
+    "id": "cp-18",
+    "category": "Travel",
+    "hostClue": "Our train leaves after noon and before 15:00.",
+    "guestClue": "The minutes on our ticket are double the hour on a 24-hour clock.",
+    "options": [
+      "11:22",
+      "13:24",
+      "14:28",
+      "15:30"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Of the two afternoon departures in the window, only 14:28 doubles the hour."
+  },
+  {
+    "id": "cp-19",
+    "category": "Everyday",
+    "hostClue": "The parcel code has three different digits.",
+    "guestClue": "The first and last digits add up to the middle digit.",
+    "options": [
+      "253",
+      "242",
+      "364",
+      "555"
+    ],
+    "correctAnswer": "0",
+    "explanation": "2 + 3 = 5. The code 242 repeats a digit."
+  },
+  {
+    "id": "cp-20",
+    "category": "Connection",
+    "hostClue": "Our note is hidden in something with a rigid cover and a spine.",
+    "guestClue": "Look for something that usually holds pages.",
+    "options": [
+      "Curtain",
+      "Notebook with a spiral",
+      "Empty hardback case",
+      "Hardback book"
+    ],
+    "correctAnswer": "3",
+    "explanation": "A hardback cover swings at the hinge and protects pages."
+  },
+  {
+    "id": "cp-21",
+    "category": "Wordplay",
+    "hostClue": "My word rhymes with light.",
+    "guestClue": "My word starts with the same letter as north.",
+    "options": [
+      "Night",
+      "Kite",
+      "Nest",
+      "Bite"
+    ],
+    "correctAnswer": "0",
+    "explanation": "Night rhymes with light and starts with N."
+  },
+  {
+    "id": "cp-22",
+    "category": "Long Distance",
+    "hostClue": "My local clock reads 23:40 on Friday.",
+    "guestClue": "My clock is 90 minutes ahead of yours. What do I see?",
+    "options": [
+      "Fri 22:10",
+      "Sat 00:10",
+      "Sat 01:10",
+      "Sat 02:10"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Adding an hour and a half crosses midnight and lands on Saturday at 01:10."
+  },
+  {
+    "id": "cp-23",
+    "category": "Travel",
+    "hostClue": "Our seats are in an even-numbered row.",
+    "guestClue": "My ticket says window. Only A and F are windows.",
+    "options": [
+      "13A",
+      "12C",
+      "14F",
+      "15F"
+    ],
+    "correctAnswer": "2",
+    "explanation": "14F combines an even row and a window letter."
+  },
+  {
+    "id": "cp-24",
+    "category": "Everyday",
+    "hostClue": "Our dinner costs less than 20 coins for two equal portions.",
+    "guestClue": "Each portion costs an odd number of coins. Pick the total.",
+    "options": [
+      "16",
+      "18",
+      "20",
+      "22"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Half of 18 is 9. Half of 16 is even."
+  },
+  {
+    "id": "cp-25",
+    "category": "Connection",
+    "hostClue": "We met two days before a weekend that starts on Saturday.",
+    "guestClue": "Our anniversary picnic is three days after the day we met.",
+    "options": [
+      "Friday",
+      "Saturday",
+      "Monday",
+      "Sunday"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Two days before Saturday is Thursday. Three days later is Sunday."
+  },
+  {
+    "id": "cp-26",
+    "category": "Wordplay",
+    "hostClue": "Read my word backward and it spells another English word.",
+    "guestClue": "My word ends with P.",
+    "options": [
+      "Cup",
+      "Star",
+      "Tap",
+      "Lip"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Tap becomes pat. Star also reverses to a word but ends in R."
+  },
+  {
+    "id": "cp-27",
+    "category": "Travel",
+    "hostClue": "Our route must pass the lake before the bridge.",
+    "guestClue": "We need to visit the café before the lake.",
+    "options": [
+      "Café, lake, bridge",
+      "Lake, café, bridge",
+      "Bridge, café, lake",
+      "Café, bridge, lake"
+    ],
+    "correctAnswer": "0",
+    "explanation": "The café comes first, the lake second and the bridge last."
+  },
+  {
+    "id": "cp-28",
+    "category": "Long Distance",
+    "hostClue": "I can talk for 25 minutes starting at 17:10 UTC.",
+    "guestClue": "I am free from 17:20 to 18:00 UTC. How much time overlaps?",
+    "options": [
+      "10 minutes",
+      "15 minutes",
+      "25 minutes",
+      "40 minutes"
+    ],
+    "correctAnswer": "1",
+    "explanation": "The shared window starts at 17:20 and ends at 17:35."
+  },
+  {
+    "id": "cp-29",
+    "category": "Everyday",
+    "hostClue": "My half of the recipe needs 3 cups for 6 cookies.",
+    "guestClue": "We want 10 cookies in total. How many cups at the same ratio?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Each cookie uses half a cup, so ten need five cups."
+  },
+  {
+    "id": "cp-30",
+    "category": "Wordplay",
+    "hostClue": "My word contains the letters EAR together.",
+    "guestClue": "My word starts and ends with the same letter.",
+    "options": [
+      "Rear",
+      "Pear",
+      "Radar",
+      "Bear"
+    ],
+    "correctAnswer": "0",
+    "explanation": "Rear contains EAR and has R at both ends."
+  },
+  {
+    "id": "cp-31",
+    "category": "Connection",
+    "hostClue": "The gift is neither red nor wrapped in paper.",
+    "guestClue": "It has a ribbon and is not a bag.",
+    "options": [
+      "Red box with ribbon",
+      "Blue bag with ribbon",
+      "Gold tin with ribbon",
+      "Plain silver tin"
+    ],
+    "correctAnswer": "2",
+    "explanation": "The red box and blue bag fail one clue each. The plain tin has no ribbon."
+  },
+  {
+    "id": "cp-32",
+    "category": "Long Distance",
+    "hostClue": "The movie lasts 95 minutes and we skip nothing.",
+    "guestClue": "We need to finish exactly at 22:00 UTC. When do we press play?",
+    "options": [
+      "20:15",
+      "20:25",
+      "20:35",
+      "21:05"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Subtract one hour and 35 minutes from 22:00 to get 20:25."
+  },
 ];

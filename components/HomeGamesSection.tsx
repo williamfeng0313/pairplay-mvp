@@ -60,7 +60,7 @@ export default function HomeGamesSection() {
             </h3>
 
             <p>
-              60 fun questions for
+              120 fun questions for
               couples, plus private
               multiplayer rooms.
             </p>
