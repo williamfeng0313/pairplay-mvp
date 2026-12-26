@@ -5,11 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
-import MicrosoftClarity from "@/components/MicrosoftClarity";
-
-import {
-  GoogleAnalytics,
-} from "@next/third-parties/google";
+import ProductionAnalytics from "@/components/ProductionAnalytics";
 
 
 /* =========================================================
@@ -56,27 +52,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  /* =======================================================
-     Analytics Environment Variables
-  ======================================================= */
-
-  const gaId =
-    process.env.NEXT_PUBLIC_GA_ID;
-
-  const clarityId =
-    process.env.NEXT_PUBLIC_CLARITY_ID;
-
-  const isProduction =
-    process.env.VERCEL_ENV ===
-    "production";
-
-
   return (
     <html lang="en">
 
-      <body>
-       
-       <AnnouncementBar />
+      <body data-clarity-mask="true">
+        <AnnouncementBar />
 
         <Header />
 
@@ -84,49 +64,7 @@ export default function RootLayout({
 
         <Footer />
 
-
-        {/* ===============================================
-            Production-only Google Analytics
-
-            localhost:
-            VERCEL_ENV undefined
-            → GA4 disabled
-
-            Vercel Preview:
-            VERCEL_ENV = "preview"
-            → GA4 disabled
-
-            Vercel Production:
-            VERCEL_ENV = "production"
-            → GA4 enabled
-        =============================================== */}
-
-        {isProduction && gaId ? (
-          <GoogleAnalytics
-            gaId={gaId}
-          />
-        ) : null}
-
-
-        {/* ===============================================
-            Production-only Microsoft Clarity
-
-            localhost:
-            → Clarity disabled
-
-            Vercel Preview:
-            → Clarity disabled
-
-            Vercel Production:
-            → Clarity enabled
-        =============================================== */}
-
-        {isProduction && clarityId ? (
-          <MicrosoftClarity
-            projectId={clarityId}
-          />
-        ) : null}
-
+        <ProductionAnalytics />
       </body>
 
     </html>

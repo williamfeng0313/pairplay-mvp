@@ -6,9 +6,6 @@ import {
 
 import Link from "next/link";
 
-import {
-  useRouter,
-} from "next/navigation";
 
 import {
   trackEvent,
@@ -20,8 +17,6 @@ import {
 ========================================================= */
 
 export default function HomeHero() {
-  const router =
-    useRouter();
 
 
   /* =======================================================
@@ -132,7 +127,7 @@ export default function HomeHero() {
            Never put token into URL.
         =============================================== */
 
-        router.push(
+        window.location.assign(
           `/room/${encodeURIComponent(
             data.code
           )}`
@@ -341,7 +336,7 @@ export default function HomeHero() {
            Guest token is already stored by the server.
         =============================================== */
 
-        router.push(
+        window.location.assign(
           `/room/${encodeURIComponent(
             data.code
           )}`

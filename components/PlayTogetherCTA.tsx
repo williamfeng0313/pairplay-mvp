@@ -4,9 +4,6 @@ import {
   useState,
 } from "react";
 
-import {
-  useRouter,
-} from "next/navigation";
 
 import {
   trackEvent,
@@ -30,8 +27,6 @@ export default function PlayTogetherCTA({
   entryPoint =
     "would_you_rather_page",
 }: PlayTogetherCTAProps) {
-  const router =
-    useRouter();
 
 
   const [
@@ -152,7 +147,7 @@ export default function PlayTogetherCTA({
            Never put token into URL.
         ================================================= */
 
-        router.push(
+        window.location.assign(
           `/room/${encodeURIComponent(
             data.code
           )}`

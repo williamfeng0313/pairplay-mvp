@@ -151,9 +151,9 @@ export default function PrivacyPage() {
             </h3>
 
             <p>
-              TwoLumi uses Google Analytics to understand
+              With your permission, TwoLumi uses Google Analytics and Microsoft Clarity to understand
               how visitors use the website and which games
-              and features are useful.
+              and features are useful. Clarity can record interactions such as clicks and scrolling on selected public pages with text masking. We exclude private rooms and letters. Use Analytics settings at the bottom of the home page to change your choice.
             </p>
 
             <p>
@@ -360,7 +360,7 @@ export default function PrivacyPage() {
             <ul>
 
               <li>
-                Google Analytics for website analytics
+                Google Analytics and Microsoft Clarity for website analytics
               </li>
 
               <li>
