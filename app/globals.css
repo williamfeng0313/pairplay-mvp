@@ -15498,6 +15498,11 @@ button:disabled {
   font: inherit;
 }
 
+.home-search-input-wrap:focus-within {
+  outline: 3px solid #884064;
+  outline-offset: 3px;
+}
+
 .home-search-input-wrap input::placeholder {
   color: #948a82;
 }

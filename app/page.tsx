@@ -1,7 +1,6 @@
 import together from "./together.module.css";
 import HomeHero from "@/components/HomeHero";
 import GameCard from "@/components/GameCard";
-import AdSlot from "@/components/AdSlot";
 import { games } from "@/data/games";
 import Link from "next/link";
 import HomeGamesSection from "@/components/HomeGamesSection";
@@ -9,9 +8,17 @@ import CouplePuzzlePromo from "@/components/CouplePuzzlePromo";
 import HomeSearch from "@/components/HomeSearch";
 import TodayQuestion from "@/components/TodayQuestion";
 
+export const metadata = {
+  alternates: { canonical: "https://twolumi.com/" },
+};
+
 export default function HomePage() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebSite",
+        name: "TwoLumi", url: "https://twolumi.com/", inLanguage: "en"
+      }) }} />
       <HomeHero />
 
       <HomeSearch />
@@ -170,7 +177,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          <AdSlot label="Home page primary slot" />
         </div>
       </section>
 

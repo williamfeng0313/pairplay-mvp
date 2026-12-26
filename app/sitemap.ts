@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/open-when",
     "/couple-escape-room",
     "/games",
+    "/couple-card-game",
     "/photo-booth",
     "/days-together",
     "/games-for-new-couples",
@@ -32,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${base}${route}`,
-    lastModified: new Date(),
     changeFrequency:
       route === ""
         ? "weekly"

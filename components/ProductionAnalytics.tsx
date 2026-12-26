@@ -52,6 +52,8 @@ export default function ProductionAnalytics() {
   function choose(next: "yes" | "no") {
     try { localStorage.setItem(key, next); } catch { /* session only */ }
     if (choice === "yes" && next === "no") {
+      const analytics = window as Window & { clarity?: (event: string, options: object) => void };
+      analytics.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
       location.reload();
       return;
     }

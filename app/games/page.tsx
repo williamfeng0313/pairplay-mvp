@@ -1160,6 +1160,11 @@ export default function GamesPage() {
 
         <div className={styles.seoGrid}>
           <div className={styles.seoCard}>
+            <h3>Same Answer</h3>
+            <p>Pick your answers in private, then compare choices across 12 quick rounds.</p>
+            <Link href="/same-answer">Play Same Answer →</Link>
+          </div>
+          <div className={styles.seoCard}>
             <h3>📆 Days Together</h3>
 
             <p>

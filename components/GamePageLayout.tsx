@@ -15,7 +15,7 @@ export default function GamePageLayout({
   children,
 }: GamePageLayoutProps) {
   return (
-    <main className="game-page">
+    <main id="top" className="game-page">
       <div className="container">
 
         {/* ==============================
@@ -46,16 +46,6 @@ export default function GamePageLayout({
           {children}
         </section>
 
-        {/* ==============================
-            Ad Slot
-        ============================== */}
-
-        <div
-          className="ad-slot"
-          aria-label="Advertisement"
-        >
-          Sponsored · Game page mid-content slot
-        </div>
 
         {/* ==============================
             About TwoLumi

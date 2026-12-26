@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import DaysTogetherCalculator from "@/components/DaysTogetherCalculator";
-import AdSlot from "@/components/AdSlot";
 
 /* =========================================================
    SEO Metadata
@@ -10,7 +9,7 @@ import AdSlot from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title:
-    "How Many Days Have We Been Together? Anniversary Countdown | TwoLumi",
+    "How Many Days Have We Been Together? Anniversary Countdown",
 
   description:
     "Count the days you've been together, see your next anniversary countdown, and celebrate 100, 365, 520, and 1000 day milestones. Free, private, no signup.",
@@ -140,7 +139,6 @@ export default function DaysTogetherPage() {
 
         <DaysTogetherCalculator />
 
-        <AdSlot label="Days together page slot" />
 
         {/* ==============================
             Ideas

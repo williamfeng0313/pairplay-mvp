@@ -24,6 +24,7 @@ export default function MicrosoftClarity({
             (c[a].q=c[a].q||[]).push(arguments)
           };
 
+          c[a]('consentv2', {ad_Storage:'denied', analytics_Storage:'granted'});
           t=l.createElement(r);
           t.async=1;
           t.src="https://www.clarity.ms/tag/"+i;

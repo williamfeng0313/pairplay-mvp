@@ -262,16 +262,6 @@ export default function Page() {
 
       <RandomWouldYouRatherGame />
 
-      {/* ==============================
-          Ad-friendly separator
-      ============================== */}
-
-      <div
-        className="ad-slot"
-        aria-label="Advertisement"
-      >
-        Sponsored · Would You Rather content slot
-      </div>
 
       {/* ==============================
           SEO Question Bank

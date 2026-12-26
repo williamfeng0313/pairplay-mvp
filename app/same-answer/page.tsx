@@ -14,6 +14,7 @@ import type {
     description:
       "See how often you and your partner pick the same answer in this private two-player couple game.",
   
+    alternates: { canonical: "https://twolumi.com/same-answer" },
     robots: {
       /*
        * V1 先测试产品，

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import AdSlot from "@/components/AdSlot";
 
 /* =========================================================
    SEO Metadata
@@ -250,7 +249,6 @@ export default function MarriedCouplesPage() {
             ))}
           </div>
 
-          <AdSlot label="Married couples page slot" />
         </div>
       </section>
 
