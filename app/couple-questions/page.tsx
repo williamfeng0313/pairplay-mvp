@@ -1,3 +1,4 @@
+import PlayPlan from "@/components/PlayPlan";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -20,7 +21,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "100 Questions to Ask Your Partner",
+    "100 Couple Questions to Ask Your Partner",
 
   description:
     "Explore 100 fun, deep, and meaningful questions to ask your partner. Play a random couple question game or browse conversation starters about relationships, memories, and your future.",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "100 Questions to Ask Your Partner | TwoLumi",
+      "100 Couple Questions to Ask Your Partner | TwoLumi",
 
     description:
       "Explore 100 fun, deep, and meaningful questions to ask your partner, plus a free random couple question game.",
@@ -209,7 +210,7 @@ export default function Page() {
       "ItemList",
 
     name:
-      "100 Questions to Ask Your Partner",
+      "100 Couple Questions to Ask Your Partner",
 
     numberOfItems:
       coupleQuestions.length,
@@ -244,7 +245,7 @@ export default function Page() {
       "WebPage",
 
     name:
-      "100 Questions to Ask Your Partner",
+      "100 Couple Questions to Ask Your Partner",
 
     url:
       "https://twolumi.com/couple-questions",
@@ -256,7 +257,7 @@ export default function Page() {
   return (
         <GamePageLayout
         kicker="Couple Questions"
-        title="100 Questions to Ask Your Partner"
+        title="100 Couple Questions to Ask Your Partner"
         description="Fun, deep, and meaningful questions for couples. Pick a random question and start talking, or browse all 100 conversation starters below."
       >
 
@@ -354,6 +355,8 @@ export default function Page() {
         </p>
 
       </section>
+
+      <PlayPlan topic="questions" />
 
       {/* ===================================================
           Category Navigation

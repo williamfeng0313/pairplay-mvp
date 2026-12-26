@@ -1,3 +1,4 @@
+import PlayPlan from "@/components/PlayPlan";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -11,7 +12,7 @@ import styles from "./games.module.css";
 
 export const metadata: Metadata = {
   title:
-    "Online Games for Couples — Free Games to Play Together",
+    "Online Games for Couples by Device & Play Style",
 
   description:
     "Play free online games for couples on separate phones or laptops. Try multiplayer games, couple questions, quizzes, and fun games for long-distance couples — no signup required.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Online Games for Couples — Free Games to Play Together | TwoLumi",
+      "Online Games for Couples by Device & Play Style | TwoLumi",
 
     description:
       "Play free online games for couples on separate phones or laptops. Try multiplayer games, couple questions, quizzes, and fun games for long-distance couples — no signup required.",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
       "summary",
 
     title:
-      "Online Games for Couples — Free Games to Play Together | TwoLumi",
+      "Online Games for Couples by Device & Play Style | TwoLumi",
 
     description:
       "Free online games for couples to play together on separate phones or laptops. No signup required.",
@@ -639,6 +640,8 @@ export default function GamesPage() {
         </div>
 
       </section>
+
+      <PlayPlan topic="games" />
 
 
       {/* ===================================================

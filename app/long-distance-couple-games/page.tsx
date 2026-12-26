@@ -1,3 +1,4 @@
+import PlayPlan from "@/components/PlayPlan";
 import type {
   Metadata,
 } from "next";
@@ -14,7 +15,7 @@ import CouplePuzzlePromo from "@/components/CouplePuzzlePromo";
 
 export const metadata: Metadata = {
   title:
-    "Long Distance Couple Games — Free Online Games to Play Together",
+    "Long Distance Relationship Games for Two",
 
   description:
     "Play free online games for long distance couples on separate phones or laptops. Create a private room, share a code, play together, and chat — no signup required.",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Long Distance Couple Games — Free Online Games to Play Together | TwoLumi",
+      "Long Distance Relationship Games for Two | TwoLumi",
 
     description:
       "Free online games for long distance couples to play together on separate phones or laptops. Create a private room, play together, and chat — no signup required.",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
       "summary",
 
     title:
-      "Long Distance Couple Games — Free Online Games to Play Together | TwoLumi",
+      "Long Distance Relationship Games for Two | TwoLumi",
 
     description:
       "Play free online games for long distance couples on separate phones or laptops — no signup required.",
@@ -683,6 +684,8 @@ export default function LongDistanceCoupleGamesPage() {
           </div>
 
         </section>
+
+      <PlayPlan topic="apart" />
 
 
         {/* =================================================

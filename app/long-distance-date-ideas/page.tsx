@@ -1,3 +1,4 @@
+import PlayPlan from "@/components/PlayPlan";
 import DateClock from "@/components/DateClock";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -325,6 +326,8 @@ export default function LongDistanceDateIdeasPage() {
             </p>
           </aside>
         </section>
+
+      <PlayPlan topic="dates" />
 
         {/* =================================================
             RANDOM GENERATOR

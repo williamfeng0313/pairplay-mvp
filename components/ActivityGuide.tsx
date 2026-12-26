@@ -12,8 +12,8 @@ const guides = {
       "Have your partner open the link in a separate browser and join. The shared timer starts when they join.",
       "Describe what you see, agree on a code and enter it on both devices. Repeat until you have opened all five locks."
     ],
-    tip: "What if one player gets stuck?",
-    example: "Try saying exactly what you see before guessing what it means. For example, ask “Do you have an order for these symbols?” If you need a break, keep the link and return in the same browser before the 24-hour room expires.",
+    tip: "How can two players practice before starting?",
+    example: "Try this warm-up aloud. Player one reads “Moon = 4, wave = 7, star = 2.” Player two reads “Star, moon, wave.” Agree on a three-digit code before checking the answer: 247. This practice puzzle is separate from the five locks. Your room closes after 24 hours.",
     next: "/long-distance-couple-games", label: "More games to play on two devices"
   },
   "daily-secret-question": {
