@@ -17,7 +17,7 @@ export default function HomePage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "WebSite",
-        name: "TwoLumi", url: "https://twolumi.com/", inLanguage: "en"
+        "@id": "https://twolumi.com/#website", name: "TwoLumi", url: "https://twolumi.com/", inLanguage: "en"
       }) }} />
       <HomeHero />
 
@@ -311,18 +311,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why couples love TwoLumi / Related games */}
+      {/* What is TwoLumi? / Related games */}
       <section className="section">
         <div className="container content-grid">
           <div className="content-card">
-            <h2>Why couples love TwoLumi</h2>
+            <h2>What is TwoLumi?</h2>
 
-            <ul className="check-list">
-              <li>Free games and quizzes</li>
-              <li>Zero account friction</li>
-              <li>Fast mobile-first experience</li>
-              <li>Designed to be shared with your partner</li>
-            </ul>
+            <p className="game-sub">TwoLumi is a free collection of browser games and conversation prompts for couples. Play on one screen or invite your partner to a private room on a second device. No account or app is required.</p>
+            <p className="game-sub">On a call? Trade clues in <Link href="/couple-escape-room">The Last Lighthouse</Link>. On different schedules? Take turns answering a <Link href="/daily-secret-question">daily question</Link> within 48 hours.</p>
           </div>
 
           <div className="content-card">

@@ -20,21 +20,21 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "TwoLumi — Online Games for Couples",
+      "Free Online Games for Couples | TwoLumi",
 
     template:
       "%s | TwoLumi",
   },
 
   description:
-    "Free online games, questions and quizzes for couples. No signup, no download — just play together.",
+    "Play free couples games on one screen or two phones. Share a private room code, try a quiz or solve an escape room together. No signup or download.",
 
   openGraph: {
     title:
-      "TwoLumi — Online Games for Couples",
+      "Free Online Games for Couples | TwoLumi",
 
     description:
-      "Free online games, questions and quizzes for couples. No signup, no download.",
+      "Play free couples games on one screen or two phones. Share a private room code, try a quiz or solve an escape room together. No signup or download.",
 
     type:
       "website",

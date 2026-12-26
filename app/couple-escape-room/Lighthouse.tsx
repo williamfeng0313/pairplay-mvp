@@ -57,7 +57,7 @@ export default function Lighthouse(){
     const timer=setInterval(()=>setTime(Date.now()-start),1000);
     return ()=>clearInterval(timer);
   },[room?.started,room?.now]);
-  return <section className={s.tower}>
+  return <section data-nosnippet="" className={s.tower}>
     <div className={s.sky} aria-hidden><i/><span>✦</span></div>
     <span className={s.kicker}>COUPLE ESCAPE ROOM · 01</span>
     <h1>The Last Lighthouse</h1>

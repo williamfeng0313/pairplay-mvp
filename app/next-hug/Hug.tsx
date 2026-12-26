@@ -26,7 +26,7 @@ function saveCard(label:string,date:string){
   ctx.font="30px Arial";ctx.fillText("twolumi.com/next-hug",540,1220);
   const a=document.createElement("a");a.href=canvas.toDataURL();a.download="our-next-hug.png";a.click();
 }
-export default function Hug(){
+export default function Hug({ children }: { children: React.ReactNode }){
   const [target,setTarget]=useState(0),[now,setNow]=useState(0);
   const [input,setInput]=useState(""),[zone,setZone]=useState("");
   const [notice,setNotice]=useState(""),[editing,setEditing]=useState(true);
@@ -62,7 +62,7 @@ export default function Hug(){
   const url=target?location.origin+"/next-hug#"+target:"";
   return <main className={s.wrap}>
     <Link href="/">← TwoLumi</Link>
-    <section className={s.sheet}>
+    <section data-nosnippet="" className={s.sheet}>
       <p className={s.tag}>TWO PLACES · ONE MOMENT</p>
       <h1>Our Next Hug</h1>
       {editing?<form onSubmit={e=>{
@@ -87,5 +87,6 @@ export default function Hug(){
       <p role="status">{notice}</p>
     </section>
     <Link href="/daily-secret-question">Try today’s secret question →</Link>
+    {children}
   </main>
 }

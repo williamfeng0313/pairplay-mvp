@@ -60,7 +60,7 @@ export default function Letter(){
     }catch(e){setError(e instanceof DOMException?"Check that you have the complete link.":(e as Error).message)}finally{setBusy(false)}
   }
   const mins=Math.ceil(remaining/60000);
-  return <section className={s.paper}>
+  return <section data-nosnippet="" className={s.paper}>
     <div className={s.stamp} aria-hidden>♥</div>
     <span className={s.kicker}>TWO LUMI · PERSONAL POST</span>
     <h1>Open When…</h1>

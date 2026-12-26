@@ -17,7 +17,7 @@ async function request(data:object):Promise<Room>{
   if(!response.ok) throw new Error(body.error || "Please try again.");
   return body;
 }
-export default function Secret(){
+export default function Secret({ children }: { children: React.ReactNode }){
   const [room,setRoom]=useState<Room>();
   const [answer,setAnswer]=useState("");
   const [busy,setBusy]=useState(false);
@@ -72,7 +72,7 @@ export default function Secret(){
   }
   return <main className={s.wrap}>
     <Link href="/">← TwoLumi</Link>
-    <section className={s.sheet}>
+    <section data-nosnippet="" className={s.sheet}>
       <p className={s.tag}>01 + 01 · PRIVATE REVEAL</p>
       <h1>Daily Secret Question</h1>
       {expired?<p>This round has expired.</p>:room?<>
@@ -98,5 +98,6 @@ export default function Secret(){
       {(room?.id||error)&&<p><a href="/daily-secret-question">Start a new round</a></p>}
     </section>
     <Link href="/next-hug">Count down to your next hug →</Link>
+    {children}
   </main>
 }
