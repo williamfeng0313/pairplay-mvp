@@ -14,6 +14,9 @@
   },
   "workers_dev": true,
   "vars": {
-    "TWOLUMI_ENV": "production"
+    "TWOLUMI_ENV": "production",
+    "MEMBERSHIP_MODE": "sandbox",
+    "PADDLE_TEST_PLUS": "pri_01mavbm3azz9efw351vyzmea62",
+    "PADDLE_TEST_COUPLE": "pri_01mavbnt26v32q61prnd09j7k5"
   }
 }

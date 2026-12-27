@@ -2,6 +2,7 @@ import {getCloudflareContext} from "@opennextjs/cloudflare";
 import type {D1Database} from "@cloudflare/workers-types";
 import {NextRequest, NextResponse} from "next/server";
 import {createHmac,randomUUID} from "node:crypto";
+import {memberBudget} from "@/lib/membership";
 import {risk, tones, tasks, type Task} from "@/lib/messageHelper";
 
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -41,10 +42,12 @@ export async function POST(req:NextRequest){
     const key=(await db.prepare("SELECT network FROM helper_usage WHERE day=? AND visitor='salt'").bind(day).first<string>("network"));
     if(typeof key!=="string")return unavailable();
     const hash=(value:string)=>createHmac("sha256",key).update(value).digest("hex");
-    const network=hash(ip),user=hash(visitor);
+    const budget=await memberBudget(req,db).catch(()=>null);
+    const network=hash(budget?"plan:"+budget.id:ip),user=hash(budget?"member:"+budget.id:visitor);
+    const max=budget?.limit??5;
     const result=await db.prepare(
-      "INSERT INTO helper_usage(day,visitor,network) SELECT ?,?,? WHERE (SELECT count(*) FROM helper_usage WHERE day=? AND visitor<>'salt')<100 AND (SELECT count(*) FROM helper_usage WHERE day=? AND visitor=?)<5 AND (SELECT count(*) FROM helper_usage WHERE day=? AND network=?)<5"
-    ).bind(day,user,network,day,day,user,day,network).run();
+      "INSERT INTO helper_usage(day,visitor,network) SELECT ?,?,? WHERE (SELECT count(*) FROM helper_usage WHERE day=? AND visitor<>'salt')<100 AND (SELECT count(*) FROM helper_usage WHERE day=? AND visitor=?)<? AND (SELECT count(*) FROM helper_usage WHERE day=? AND network=?)<?"
+    ).bind(day,user,network,day,day,user,max,day,network,max).run();
     if(!result.meta.changes)return reply({error:"limit"},429);
     const response=await AI.run(model,{
       messages:[

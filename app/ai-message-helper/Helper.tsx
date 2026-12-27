@@ -132,7 +132,7 @@ export default function Helper(){
     <div className={css.card}>
       <span className={s.tag}>OPTIONAL · CLOUD AI</span>
       <p>Only the button below sends your text, task and tone to Cloudflare Workers AI. TwoLumi does not save your text or the reply.</p>
-      <small>Up to 5 requests per browser and network daily, subject to a shared limit. Resets at midnight UTC.</small>
+      <small>Free plan: up to 5 requests per browser and network daily, subject to a shared limit. Resets at midnight UTC.</small>
       <button disabled={busy||danger||!draft.trim()} onClick={askCloud}>Send to cloud AI</button>
     </div>
     {task==="rewrite"&&(ready?<button disabled={busy||danger||!draft.trim()} onClick={()=>run(false)}>Rewrite with on-device AI</button>:
