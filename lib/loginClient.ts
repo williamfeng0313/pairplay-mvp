@@ -3,6 +3,7 @@ export function loginClient(){
   // Retain only the short-lived PKCE verifier between tabs, never access or refresh tokens.
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{auth:{
     flowType:"pkce",autoRefreshToken:false,detectSessionInUrl:false,storageKey:"tl-member",
+    experimental:{appendPkceFlowIdToRedirects:true},
     storage:{
       getItem:key=>key.endsWith("-code-verifier")?localStorage.getItem(key):null,
       setItem:(key,value)=>{if(key.endsWith("-code-verifier"))localStorage.setItem(key,value)},

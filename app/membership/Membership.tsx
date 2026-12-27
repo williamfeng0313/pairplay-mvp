@@ -58,11 +58,17 @@ export default function Membership(){
       return;
     }
     if(!callback){void refresh().catch(()=>setError("Unable to load membership. Please reload."));return}
-    history.replaceState(null,"",url.pathname);
+    const flowId=url.searchParams.get("sb_flow_id")||undefined;
+    history.replaceState(history.state,"",url.pathname);
     void run(async()=>{
-      const {data,error}=await loginClient().auth.exchangeCodeForSession(callback);
-      if(error||!data.session)throw Error("Open the latest email link in the browser where you started.");
-      await api("session",{token:data.session.access_token});
+      try{
+        const {data,error}=await loginClient().auth.exchangeCodeForSession(callback,{flowId});
+        if(error||!data.session)throw Error("This link could not sign you in. Request a new link and open it in this browser.");
+        await api("session",{token:data.session.access_token});
+      }catch(err){
+        await refresh();
+        throw err;
+      }
       await refresh();
     });
   },[]);
@@ -92,6 +98,7 @@ export default function Membership(){
   }
   return <main className={s.page} data-clarity-mask="true">
     <a href="/ai-message-helper">← Message Helper</a>
+    {error&&<p role="alert">{error}</p>}
     <header className={s.panel}>
       <span className={s.kicker}>TWOLUMI · {account?.mode==="test"?"PADDLE SANDBOX":"MEMBERSHIP PREVIEW"}</span>
       <h1>More time for two.</h1>
@@ -148,7 +155,7 @@ export default function Membership(){
       </>}
     </section>}
     {busy&&<p role="status">Working…</p>}
-    {error&&<p role="alert">{error}</p>}
+
     <a href="/privacy">Privacy</a>
   </main>
 }
