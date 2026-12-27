@@ -27,19 +27,19 @@ export default function AccountForm({signup=false}:{signup?:boolean}){
         email:email.trim(),options:{shouldCreateUser:signup,emailRedirectTo:"https://twolumi.com/membership"}
       });
       if(result.error){
-        setError(result.error.status===429?"Email limit reached. Please try again later.":"Couldn’t send the link. Check your email address and beta access.");
+        setError(result.error.status===429?"Email limit reached. Please try again later.":"Couldn’t send the link. Check your email address or try again later.");
       }else setSent(true);
     }catch{setError("Couldn’t connect. Please try again.")}
     finally{setBusy(false)}
   }
   return <main className={s.wrap} data-clarity-mask="true">
     <section className={s.card}>
-      <span className={s.tag}>TWOLUMI · ACCOUNT BETA</span>
+      <span className={s.tag}>TWOLUMI · ACCOUNT</span>
       <h1>{sent?"Check your inbox":signup?"Create your account":"Welcome back"}</h1>
       {sent?<><p role="status">If eligible, you’ll receive a link at <strong>{email}</strong>. Open it in this browser to finish signing in. Check spam if it doesn’t arrive.</p>
         <button onClick={()=>setSent(false)}>Use another email</button></>:<>
         <p>{signup?"Sign up free with your email. No password or payment required.":"Log in with the email you used to sign up. We’ll send you a one-time link."}</p>
-        <p className={s.note}>Email access is currently limited to project team members. Everyone can use the free tools without signing in.</p>
+        <p className={s.note}>Open the email link in this browser. You can also use the free tools without signing in.</p>
         <form onSubmit={submit}>
           <label htmlFor="account-email">Email address</label>
           <input id="account-email" value={email} onChange={e=>setEmail(e.target.value)} disabled={busy} type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254}/>

@@ -122,7 +122,7 @@ export default function Membership(){
     </section>}
     {account?.mode==="test"&&<section className={s.panel}>
       {!account.email?<><h2>Verify your email</h2>
-        <p>Only project team emails can currently receive links. Your email goes to Supabase to create or access your account. Sign-in lasts up to one hour.</p>
+        <p>Your email goes to Supabase to create or access your account. Sign-in lasts up to one hour.</p>
         <label>Email<input type="email" autoComplete="email" value={email} disabled={sent||busy} onChange={e=>setEmail(e.target.value)}/></label>
         {!sent?<button disabled={busy||!email.trim()} onClick={()=>accountAction("send")}>Send sign-in email</button>:<>
           <p>Open the latest sign-in link in this browser. If you received a numeric code instead, enter it below.</p><label>One-time email code<input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)}/></label>
