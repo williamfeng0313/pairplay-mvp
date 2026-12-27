@@ -37,11 +37,11 @@ async function openCheckout(txn:string,token:string){
   if(!configured){
     paddle.Environment.set("sandbox");
     paddle.Initialize({token,eventCallback:(event:{name:string})=>{
-      if(event.name==="checkout.completed")location.reload();
+      if(event.name==="checkout.completed")location.replace("/membership");
     }});
     configured=true;
   }
-  paddle.Checkout.open({transactionId:txn});
+  if(!new URL(location.href).searchParams.has("_ptxn"))paddle.Checkout.open({transactionId:txn});
 }
 export default function Membership(){
   const [account,setAccount]=useState<Account>();
@@ -56,6 +56,14 @@ export default function Membership(){
   useEffect(()=>{
     const url=new URL(location.href);
     const callback=url.searchParams.get("code");
+    if(!callback && /^txn_[a-z0-9]{26}$/.test(url.searchParams.get("_ptxn")||"")){
+      void run(async()=>{
+        const status=await api("status");
+        setAccount(status);
+        if(status.mode==="test"&&status.token)await openCheckout(url.searchParams.get("_ptxn")!,status.token);
+      });
+      return;
+    }
     if(!callback){void refresh().catch(()=>setError("Unable to load membership. Please reload."));return}
     history.replaceState(null,"",url.pathname);
     void run(async()=>{

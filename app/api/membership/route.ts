@@ -40,11 +40,11 @@ export async function POST(req:NextRequest){
       return out;
     }
     const user=await verified(req);
-    if(!user)return reply({mode:"test"},action==="status"?200:401);
+    if(!user)return reply({mode:"test",token:process.env.PADDLE_TEST_CLIENT},action==="status"?200:401);
     const id=user.id;
     await schema(db);
     const membership=await paid(db,id);
-    if(action==="status")return reply({mode:"test",email:user.email,tier:membership?.tier||"free",owner:membership?.owner===id,paired:!!membership?.partner,ends:membership?.ends,cancel:membership?.cancel});
+    if(action==="status")return reply({mode:"test",token:process.env.PADDLE_TEST_CLIENT,email:user.email,tier:membership?.tier||"free",owner:membership?.owner===id,paired:!!membership?.partner,ends:membership?.ends,cancel:membership?.cancel});
     if(action==="checkout"&&!membership&&(data.tier==="plus"||data.tier==="couple")){
       const txn=await checkout(db,id,data.tier);
       return reply({txn,token:process.env.PADDLE_TEST_CLIENT});
