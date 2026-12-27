@@ -21,14 +21,18 @@ export default function HomePage() {
       }) }} />
       <HomeHero />
 
-      <HomeSearch />
+      <section className="container" style={{marginTop:36}}>
+        <h2>How much time do you have together?</h2>
+      </section>
 
       <nav aria-label="For couples apart" className={"container "+together.links}>
-        <Link href="/daily-secret-question">Daily Secret Question →<span>Answer separately. Open both replies together.</span></Link>
-        <Link href="/next-hug">Our Next Hug →<span>Share a countdown to your next visit, in both time zones.</span></Link>
-        <Link href="/open-when">Open When Letters →<span>Seal a note for a hard day or a future date.</span></Link>
-        <Link href="/couple-escape-room">Couple Escape Room →<span>Two phones, five locks. Bring the lighthouse back to life.</span></Link>
+        <Link href="/video-call-date-ideas">5 minutes on a call →<span>Try a tiny photo tour when you’ve run out of things to say.</span></Link>
+        <Link href="/long-distance-date-ideas">30 minutes together →<span>Follow a free virtual date plan or pick from 56 ideas.</span></Link>
+        <Link href="/daily-secret-question">No overlap today →<span>Answer when you wake up. Read both replies after the second answer.</span></Link>
+        <Link href="/open-when">A moment before bed →<span>Leave a letter for a day when your partner needs it.</span></Link>
       </nav>
+      <p className="container" style={{textAlign:"center",marginBottom:30}}>Visit coming up? <Link href="/next-hug">Share a countdown in both time zones →</Link></p>
+      <HomeSearch />
       <HomeGamesSection />
 
       {/* Today's Question */}

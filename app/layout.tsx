@@ -20,21 +20,21 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Free Online Games for Couples | TwoLumi",
+      "Long-Distance Date Ideas & Free Couples Games | TwoLumi",
 
     template:
       "%s | TwoLumi",
   },
 
   description:
-    "Play free couples games on one screen or two phones. Share a private room code, try a quiz or solve an escape room together. No signup or download.",
+    "Find free activities for long-distance couples. Plan a virtual date, play online games together or share a daily question across time zones. No signup.",
 
   openGraph: {
     title:
-      "Free Online Games for Couples | TwoLumi",
+      "Long-Distance Date Ideas & Free Couples Games | TwoLumi",
 
     description:
-      "Play free couples games on one screen or two phones. Share a private room code, try a quiz or solve an escape room together. No signup or download.",
+      "Find free activities for long-distance couples. Plan a virtual date, play online games together or share a daily question across time zones. No signup.",
 
     type:
       "website",

@@ -416,26 +416,20 @@ export default function HomeHero() {
         <div>
 
           <span className="eyebrow">
-            ♥ Made for Two
+            ♥ For long-distance couples
           </span>
 
 
           <h1>
-            Online Games for Couples
-            Made to{" "}
-
-            <span className="gradient-text">
-              Play Together
+            Feel closer, even{" "}
+              <span className="gradient-text">
+                miles apart.
             </span>
           </h1>
 
 
           <p className="hero-copy">
-            Fun games, questions,
-            and quizzes for couples —
-            no signup, no download.
-            Start instantly on any
-            device.
+            Plan a free virtual date, play a game on two phones, or leave a question for when your partner wakes up. No signup or download.
           </p>
 
 
@@ -462,10 +456,10 @@ export default function HomeHero() {
 
 
             <Link
-              href="/games"
+              href="/long-distance-date-ideas"
               className="btn-secondary"
             >
-              Browse Games
+              Plan a Date
             </Link>
 
 

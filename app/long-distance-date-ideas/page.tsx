@@ -328,6 +328,7 @@ export default function LongDistanceDateIdeasPage() {
         </section>
 
       <PlayPlan topic="dates" />
+      <p style={{textAlign:"center",margin:"24px auto"}}><Link href="/video-call-date-ideas">Only have five minutes? Try a mini video date →</Link></p>
 
         {/* =================================================
             RANDOM GENERATOR
