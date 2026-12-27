@@ -8,7 +8,7 @@ global.fetch=async(url,opts)=>{
   const body=JSON.parse(opts.body);
   if(String(url).includes("/otp")){
     const redirect=new URL(new URL(url).searchParams.get("redirect_to"));
-    links.push([redirect.searchParams.get("sb_flow_id"),body.code_challenge]);
+    links.push([redirect.href,body.code_challenge]);
   }else{
     const [,challenge]=links[Number(body.auth_code)];
     assert.equal(createHash("sha256").update(body.code_verifier).digest("base64url"),challenge);
@@ -20,10 +20,8 @@ new Function("exports","require",ts.transpile(fs.readFileSync("lib/loginClient.t
 (async()=>{
  const auth=out.loginClient().auth;
  for(let i=0;i<2;i++)assert.equal((await auth.signInWithOtp({email:"test@example.invalid",options:{emailRedirectTo:"https://twolumi.com/membership"}})).error,null);
- assert.ok(links[0][0]&&links[0][0]!==links[1][0]);
- for(const i of [0,1]){
-   const {error}=await auth.exchangeCodeForSession(String(i),{flowId:links[i][0]});
-   assert.equal(error.status,400);
- }
- console.log("Two email challenges matched");
+ for(const [url] of links)assert.equal(url,"https://twolumi.com/membership");
+ const {error}=await out.loginClient().auth.exchangeCodeForSession("1");
+ assert.equal(error.status,400);
+ console.log("Exact production redirect and latest email challenge matched");
 })();
