@@ -1,20 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
 import {plans,price,type Tier,type Paid} from "@/lib/plans";
-import {createClient} from "@supabase/supabase-js";
+import {loginClient} from "@/lib/loginClient";
 import s from "./plans.module.css";
 
-function loginClient(){
-  // Retain only the short-lived PKCE verifier between tabs, never access or refresh tokens.
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{auth:{
-    flowType:"pkce",autoRefreshToken:false,detectSessionInUrl:false,storageKey:"tl-member",
-    storage:{
-      getItem:key=>key.endsWith("-code-verifier")?localStorage.getItem(key):null,
-      setItem:(key,value)=>{if(key.endsWith("-code-verifier"))localStorage.setItem(key,value)},
-      removeItem:key=>{if(key.endsWith("-code-verifier"))localStorage.removeItem(key)}
-    }
-  }});
-}
 type Account={mode:"preview"|"test";tier?:Tier;email?:string;owner?:boolean;paired?:boolean;ends?:number;cancel?:boolean};
 type ResponseData=Account&{error?:string;code?:string;txn?:string;token?:string;url?:string};
 async function api(action:string,body:object={}):Promise<ResponseData>{
@@ -52,7 +41,11 @@ export default function Membership(){
   const [busy,setBusy]=useState(false),[error,setError]=useState("");
   const preview=account?.mode==="preview";
   const current=account?.tier||"free";
-  async function refresh(){setAccount(await api("status"))}
+  async function refresh(){
+    const next=await api("status");
+    setAccount(next);
+    window.dispatchEvent(new Event("twolumi-account"));
+  }
   useEffect(()=>{
     const url=new URL(location.href);
     const callback=url.searchParams.get("code");
@@ -129,7 +122,7 @@ export default function Membership(){
     </section>}
     {account?.mode==="test"&&<section className={s.panel}>
       {!account.email?<><h2>Verify your email</h2>
-        <p>Use a test account. Your email goes to Supabase to create or access your account. Sign-in lasts up to one hour.</p>
+        <p>Only project team emails can currently receive links. Your email goes to Supabase to create or access your account. Sign-in lasts up to one hour.</p>
         <label>Email<input type="email" autoComplete="email" value={email} disabled={sent||busy} onChange={e=>setEmail(e.target.value)}/></label>
         {!sent?<button disabled={busy||!email.trim()} onClick={()=>accountAction("send")}>Send sign-in email</button>:<>
           <p>Open the latest sign-in link in this browser. If you received a numeric code instead, enter it below.</p><label>One-time email code<input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)}/></label>

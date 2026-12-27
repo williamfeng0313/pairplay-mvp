@@ -17216,3 +17216,12 @@ button:disabled {
 .hero-actions .hero-photo-button:hover {
   background: #ffe3ed;
 }
+
+.site-header .account-links{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
+.account-links a{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;min-height:42px;color:#322142;text-decoration:none;white-space:nowrap}
+.account-links .account-primary{padding:0 18px;color:#fff;background:#6735ab;border-radius:24px}
+.account-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.header-inner .mobile-menu-button{margin-left:12px;flex-shrink:0}
+@media(max-width:1100px){.header-inner .desktop-cta{display:none}}
+@media(max-width:580px){.site-header .account-links{gap:10px}.account-links a{font-size:14px}.account-links .account-primary{min-height:38px;padding:0 13px}}
+@media(max-width:355px){.site-header .header-inner{width:calc(100% - 20px)}.site-header .site-logo{font-size:19px}.account-links a{font-size:13px}.account-links .account-primary{padding:0 10px}.header-inner .mobile-menu-button{margin-left:8px}}

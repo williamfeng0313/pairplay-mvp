@@ -1,11 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Header() {
   const pathname = usePathname();
+  const [signedIn,setSignedIn]=useState(false);
+  useEffect(()=>{
+    let current:AbortController|undefined;
+    async function check(){
+      current?.abort();
+      current=new AbortController();
+      try{
+        const res=await fetch("/api/account",{cache:"no-store",signal:current.signal});
+        if(res.ok)setSignedIn((await res.json()).signedIn===true);
+      }catch{/* Public navigation stays usable offline. */}
+    }
+    void check();
+    window.addEventListener("twolumi-account",check);
+    window.addEventListener("pageshow",check);
+    window.addEventListener("focus",check);
+    return ()=>{
+      current?.abort();
+      window.removeEventListener("twolumi-account",check);
+      window.removeEventListener("pageshow",check);
+      window.removeEventListener("focus",check);
+    };
+  },[pathname]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [gamesOpen, setGamesOpen] = useState(false);
   const [questionsOpen, setQuestionsOpen] = useState(false);
@@ -224,6 +246,12 @@ export default function Header() {
           </Link>
         </nav>
 
+        <nav className="account-links" aria-label="Account">
+          {signedIn?<a href="/membership" className="account-primary">My account</a>:<>
+            <a href="/login">Log in</a>
+            <a href="/signup" className="account-primary">Sign up</a>
+          </>}
+        </nav>
         {/* Desktop CTA */}
         <Link
           href="/games"
