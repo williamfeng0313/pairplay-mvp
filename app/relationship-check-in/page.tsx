@@ -246,6 +246,7 @@ export default function RelationshipCheckInPage() {
 
           <RelationshipCheckInLauncher />
 
+          <a href="/ai-message-helper" className="relationship-check-back-link">Find words to start a conversation →</a>
           <Link href="/games" className="relationship-check-back-link">
             ← Explore lighter couple games
           </Link>

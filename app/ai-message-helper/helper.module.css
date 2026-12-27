@@ -1,0 +1,8 @@
+.tool fieldset{border:0;margin:24px 0;padding:0;min-width:0}
+.tool legend{font-weight:700;margin-bottom:8px}
+.tool .card{background:#fff;border:1px solid #eadce6;border-radius:20px;padding:20px;margin:20px 0 28px}
+.tool .card p{font: 1.25rem/1.5 Georgia,serif;white-space:pre-wrap}
+.tool button{max-width:100%}
+.tool button:focus-visible,.tool textarea:focus-visible{outline:3px solid #156777;outline-offset:3px}
+.tool [role=alert]{padding:12px;background:#fff0dc;border-radius:12px}
+@media(max-width:570px){.tool fieldset{display:flex;flex-wrap:wrap;gap:6px}.tool fieldset button{width:auto;margin:0;padding:11px 14px}}

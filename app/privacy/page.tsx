@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="game-sub">
-            Last updated: August 27, 2026
+            Last updated: December 27, 2026
           </p>
 
         </header>
@@ -65,6 +65,8 @@ export default function PrivacyPage() {
               1. Overview
             </h2>
 
+            <h3>Message Helper</h3>
+            <p>Drafts and suggestions stay in browser memory. We do not save them to an account, send them to a partner or upload them for AI processing. This page excludes Google Analytics and Clarity. Optional rewriting uses a compatible browser’s local model, which may require a separate download. Clear text removes the draft and suggestion from the page. It does not erase copies on your clipboard or in other apps.</p>
             <p>
               TwoLumi provides free online games,
               questions, quizzes, and interactive
