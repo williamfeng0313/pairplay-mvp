@@ -66,7 +66,7 @@ export default function PrivacyPage() {
             </h2>
 
             <h3>Message Helper</h3>
-            <p>Drafts and suggestions stay in browser memory. We do not save them to an account, send them to a partner or upload them for AI processing. This page excludes Google Analytics and Clarity. Optional rewriting uses a compatible browser’s local model, which may require a separate download. Clear text removes the draft and suggestion from the page. It does not erase copies on your clipboard or in other apps.</p>
+            <p>Templates and on-device rewriting stay in your browser. If you select “Send to cloud AI”, your draft, chosen task and tone pass through TwoLumi to Cloudflare Workers AI for a single response. We do not save prompts or answers or send them to your partner. We use a daily browser cookie and daily keyed hashes of the cookie and IP address for limits. The cookie expires at midnight UTC and older counters are deleted on the next request. Failed generations can count. This page excludes Google Analytics and Clarity. Clear text clears the editor, not your clipboard or an already transmitted request. See <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare’s data terms and exceptions</a>.</p>
             <p>
               TwoLumi provides free online games,
               questions, quizzes, and interactive

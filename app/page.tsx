@@ -30,7 +30,7 @@ export default function HomePage() {
         <Link href="/long-distance-date-ideas">30 minutes together →<span>Follow a free virtual date plan or pick from 56 ideas.</span></Link>
         <Link href="/daily-secret-question">No overlap today →<span>Answer when you wake up. Read both replies after the second answer.</span></Link>
         <Link href="/open-when">A moment before bed →<span>Leave a letter for a day when your partner needs it.</span></Link>
-        <a href="/ai-message-helper">Not sure what to say? →<span>Find a gentle opener or reword a message with optional on-device AI.</span></a>
+        <a href="/ai-message-helper">Not sure what to say? →<span>Get a conversation starter, rewrite a message or plan a date with optional AI.</span></a>
         <Link href="/relationship-check-in">Ready for a deeper talk? →<span>Answer privately, then compare what matters to each of you.</span></Link>
       </nav>
       <p className="container" style={{textAlign:"center",marginBottom:30}}>Visit coming up? <Link href="/next-hug">Share a countdown in both time zones →</Link></p>

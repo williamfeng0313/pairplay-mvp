@@ -1,8 +1,8 @@
 import Helper from "./Helper";
 import s from "../together.module.css";
 
-const title = "Message Helper for Couples | TwoLumi";
-const description = "Find words for a missed call, a quiet day or a difficult conversation. Edit free conversation starters or rewrite a draft with optional on-device AI.";
+const title = "AI Message Helper & Date Planner for Couples | TwoLumi";
+const description = "Find words for a missed call, a quiet day or a difficult conversation. Draft a message, start a conversation or plan a virtual date with optional AI.";
 const url = "https://twolumi.com/ai-message-helper";
 export const metadata = {title:{absolute:title},description,alternates:{canonical:url},openGraph:{title,description,url}};
 
@@ -12,7 +12,7 @@ export default function Page() {
     <section className={s.sheet} data-clarity-mask="true">
       <div className={s.tag}>LONG-DISTANCE COUPLES · MESSAGE HELPER</div>
       <h1>Find the words.</h1>
-      <p>Pick a moment and a tone. Edit the opener until it sounds like you, or bring your own English draft.</p>
+      <p>Rewrite a message, start a conversation or plan a virtual date. Use free templates or choose AI help in English.</p>
       <Helper />
     </section>
     <h2>What can I say after a missed call?</h2>
