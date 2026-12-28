@@ -2,7 +2,7 @@ import {getCloudflareContext} from "@opennextjs/cloudflare";
 import type {D1Database} from "@cloudflare/workers-types";
 import {NextRequest,NextResponse} from "next/server";
 import {randomBytes,createHash} from "node:crypto";
-import {auth,enabled,verified,checkout,paddle,paid,schema,sessionName} from "@/lib/membership";
+import {auth,enabled,verified,checkout,paddle,paid,schema,sessionName,BillingError} from "@/lib/membership";
 
 const origin="https://twolumi.com";
 
@@ -73,5 +73,12 @@ export async function POST(req:NextRequest){
       return reply({ok:true});
     }
     return invalid();
-  }catch{return reply({error:"Test service unavailable. No membership was granted by this request."},503)}
+  }catch(e){
+    const reason=e instanceof BillingError?e.message:
+      e instanceof Error&&e.message.includes("D1_")?"database":
+      e instanceof Error&&["Processing","Existing subscription","Concurrent checkout"].includes(e.message)?"check_subscription":"membership_service";
+    console.error("membership",action,reason);
+    if(reason==="check_subscription")return reply({error:"Refresh your membership before trying again."},409);
+    return reply({error:"Test service unavailable ("+reason+"). No membership was granted by this request."},e instanceof BillingError?502:503);
+  }
 }

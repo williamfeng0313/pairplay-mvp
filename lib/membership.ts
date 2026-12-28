@@ -28,12 +28,18 @@ export async function schema(db:D1Database){
 type Price={id:string;unit_price:{amount:string;currency_code:string};billing_cycle:{interval:string;frequency:number}};
 type Transaction={id:string;status:string;customer_id:string;subscription_id:string;custom_data:{owner:string;tier:Paid};items:{price:Price;quantity:number}[]};
 type Subscription={id:string;status:string;customer_id:string;items:Transaction["items"];current_billing_period:{ends_at:string};scheduled_change?:{action:string}};
+export class BillingError extends Error {}
 export async function paddle<T>(path:string,body?:object,method=body?"POST":"GET"):Promise<T>{
   if(!enabled())throw Error("Sandbox unavailable");
   const res=await fetch("https://sandbox-api.paddle.com/"+path,{method,redirect:"error",
     headers:{Authorization:"Bearer "+process.env.PADDLE_TEST_KEY,"Content-Type":"application/json"},
-    body:body?JSON.stringify(body):undefined,cache:"no-store",signal:AbortSignal.timeout(7000)});
-  if(!res.ok)throw Error("Billing unavailable");
+    body:body?JSON.stringify(body):undefined,cache:"no-store",signal:AbortSignal.timeout(15000)})
+    .catch(()=>{throw new BillingError("paddle_connection")});
+  if(!res.ok){
+    const payload=await res.json().catch(()=>null) as {error?:{code?:string}}|null;
+    const code=payload?.error?.code;
+    throw new BillingError("paddle_"+res.status+"_"+(code&&/^[a-z_0-9]{1,80}$/.test(code)?code:"unknown"));
+  }
   return (await res.json()).data;
 }
 function matches(items:Transaction["items"],tier:Paid){
@@ -57,7 +63,7 @@ export async function checkout(db:D1Database,uid:string,tier:Paid){
     }
   }
   const tx=await paddle<Transaction>("transactions",{items:[{price_id:prices()[tier],quantity:1}],custom_data:{owner:uid,tier},collection_mode:"automatic"});
-  if(!tx.id?.startsWith("txn_")||!matches(tx.items,tier))throw Error("Unexpected product");
+  if(!tx.id?.startsWith("txn_")||!matches(tx.items,tier))throw new BillingError("price_mismatch");
   const result=await db.prepare("UPDATE test_members SET txn=?,partner=NULL,invite=NULL,deadline=NULL WHERE uid=? AND txn IS ?").bind(tx.id,uid,old).run();
   if(!result.meta.changes)throw Error("Concurrent checkout");
   return tx.id;

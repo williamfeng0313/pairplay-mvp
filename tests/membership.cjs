@@ -32,6 +32,14 @@ global.fetch=async(url,opt)=>{
  Object.assign(process.env,{MEMBERSHIP_MODE:'sandbox',PADDLE_TEST_KEY:'fake_sdbx',PADDLE_TEST_CLIENT:'test_dummy',PADDLE_TEST_PLUS:'pri_plus',PADDLE_TEST_COUPLE:'pri_couple',NEXT_PUBLIC_SUPABASE_URL:'mock',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'mock'})
  for(const id of [null,'pending'])assert.equal((await send(id,'checkout',{tier:'plus'})).status,401)
  assert.match((await send(null,'verify',{email:'a@example.com',code:'123456'})).headers.get('set-cookie'),/HttpOnly/)
+ const okFetch=global.fetch
+ global.fetch=async()=>Response.json({error:{code:'forbidden',detail:'private'}},{status:403})
+ const denied=await send('a','checkout',{tier:'couple'})
+ assert.equal(denied.status,502)
+ const msg=(await denied.json()).error
+ assert.match(msg,/paddle_403_forbidden/)
+ assert.doesNotMatch(msg,/private/)
+ global.fetch=okFetch
  assert.equal((await read('a','checkout',{tier:'couple'})).txn,'txn_test')
  assert.equal(await budget('a'),null)
  Object.assign(tx,{status:'completed',subscription_id:'sub_demo',customer_id:'ctm_demo'})
