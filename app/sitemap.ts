@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/daily-secret-question",
     "/ai-message-helper",
     "/next-hug",
+    "/time-zone-date-ideas",
     "/video-call-date-ideas",
     "/open-when",
     "/couple-escape-room",

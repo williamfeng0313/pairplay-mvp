@@ -26,6 +26,7 @@ export default function VideoDates() {
       <h1>What do you do when video calls get boring?</h1>
       <p>Try a five-minute photo tour. Each of you picks one unsent photo, guesses the story behind the other person’s picture and then hears what really happened. You can start without downloading anything.</p>
       <p>Pick a mini date by the time you have. The timings are suggestions, so stop after one round if you’re tired.</p>
+      <p style={{textAlign:"center",padding:"12px"}}><Link href="/time-zone-date-ideas">Different time zones? Try three games you can play while your partner sleeps.</Link></p>
       <nav aria-label="Choose a mini date">{ideas.map(([time,name],i)=><p key={name}><a href={"#date-"+(i+1)}>{time} · {name}</a></p>)}</nav>
       {ideas.map(([time,name,body,href,label],i)=><section key={name} id={"date-"+(i+1)} style={{scrollMarginTop:128,borderTop:"1px solid #e5d5e0",paddingBlock:20}}>
         <small>{time}</small><h2>{i+1}. {name}</h2><p>{body}</p><Link href={href}>{label} →</Link>

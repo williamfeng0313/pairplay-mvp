@@ -685,6 +685,7 @@ export default function LongDistanceCoupleGamesPage() {
 
         </section>
 
+      <p style={{textAlign:"center",padding:"12px"}}><Link href="/time-zone-date-ideas">Different time zones? Try three games you can play while your partner sleeps.</Link></p>
       <PlayPlan topic="apart" />
 
 

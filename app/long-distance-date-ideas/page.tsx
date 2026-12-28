@@ -327,6 +327,7 @@ export default function LongDistanceDateIdeasPage() {
           </aside>
         </section>
 
+      <p style={{textAlign:"center",padding:"12px"}}><Link href="/time-zone-date-ideas">Different time zones? Try three games you can play while your partner sleeps.</Link></p>
       <PlayPlan topic="dates" />
       <p style={{textAlign:"center",margin:"24px auto"}}><Link href="/video-call-date-ideas">Only have five minutes? Try a mini video date →</Link></p>
 
