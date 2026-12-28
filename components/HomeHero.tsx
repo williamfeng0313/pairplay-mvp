@@ -421,7 +421,7 @@ export default function HomeHero() {
 
 
           <h1>
-            Feel closer, even{" "}
+            Play together, even{" "}
               <span className="gradient-text">
                 miles apart.
             </span>
@@ -429,68 +429,12 @@ export default function HomeHero() {
 
 
           <p className="hero-copy">
-            Plan a free virtual date, play a game on two phones, or leave a question for when your partner wakes up. No signup or download.
+            Start a private game on two phones. Send your partner the six-character code and choose a game together. No signup or download.
           </p>
 
 
-          <div className="hero-actions">
-
-            <Link
-              href="/would-you-rather-questions-for-couples"
-              className="btn-primary"
-              onClick={() =>
-                trackEvent(
-                  "game_open",
-                  {
-                    game:
-                      "would_you_rather",
-
-                    entry_point:
-                      "home_hero",
-                  }
-                )
-              }
-            >
-              Start a Game →
-            </Link>
-
-
-            <Link
-              href="/long-distance-date-ideas"
-              className="btn-secondary"
-            >
-              Plan a Date
-            </Link>
-
-
-            <Link
-              href="/photo-booth"
-              className="btn-secondary hero-photo-button"
-              onClick={() =>
-                trackEvent(
-                  "game_open",
-                  {
-                    game:
-                      "photo_booth",
-
-                    entry_point:
-                      "home_hero",
-                  }
-                )
-              }
-            >
-              📸 Photo Booth
-            </Link>
-
-          </div>
-
+          <Link href="#popular" style={{fontWeight:700,textDecoration:"underline"}}>Browse games first ↓</Link>
         </div>
-
-
-        {/* =================================================
-            Play Together
-        ================================================= */}
-
         <div className="room-card">
 
           {/* ===============================================
@@ -508,214 +452,9 @@ export default function HomeHero() {
           </div>
 
 
-          <p className="small-muted">
-            Create a private room and
-            invite your partner with a
-            6-character room code.
+          <p className="small-muted" style={{marginBottom:18}}>
+            One of you creates the room. The other joins below.
           </p>
-
-
-          {/* ===============================================
-              3-Step Guide
-          =============================================== */}
-
-          <div
-            aria-label="How multiplayer rooms work"
-            style={{
-              display:
-                "grid",
-
-              gridTemplateColumns:
-                "repeat(3, minmax(0, 1fr))",
-
-              gap:
-                "8px",
-
-              margin:
-                "16px 0 18px",
-            }}
-          >
-
-            {/* Step 1 */}
-
-            <div
-              style={{
-                padding:
-                  "10px 8px",
-
-                border:
-                  "1px solid var(--line)",
-
-                borderRadius:
-                  "12px",
-
-                textAlign:
-                  "center",
-
-                background:
-                  "var(--soft)",
-              }}
-            >
-
-              <div
-                style={{
-                  color:
-                    "var(--pink)",
-
-                  fontSize:
-                    "0.75rem",
-
-                  fontWeight:
-                    900,
-
-                  marginBottom:
-                    "4px",
-                }}
-              >
-                1
-              </div>
-
-
-              <div
-                style={{
-                  fontSize:
-                    "0.78rem",
-
-                  fontWeight:
-                    800,
-
-                  lineHeight:
-                    1.25,
-                }}
-              >
-                Create Room
-              </div>
-
-            </div>
-
-
-            {/* Step 2 */}
-
-            <div
-              style={{
-                padding:
-                  "10px 8px",
-
-                border:
-                  "1px solid var(--line)",
-
-                borderRadius:
-                  "12px",
-
-                textAlign:
-                  "center",
-
-                background:
-                  "var(--soft)",
-              }}
-            >
-
-              <div
-                style={{
-                  color:
-                    "var(--pink)",
-
-                  fontSize:
-                    "0.75rem",
-
-                  fontWeight:
-                    900,
-
-                  marginBottom:
-                    "4px",
-                }}
-              >
-                2
-              </div>
-
-
-              <div
-                style={{
-                  fontSize:
-                    "0.78rem",
-
-                  fontWeight:
-                    800,
-
-                  lineHeight:
-                    1.25,
-                }}
-              >
-                Share Code
-              </div>
-
-            </div>
-
-
-            {/* Step 3 */}
-
-            <div
-              style={{
-                padding:
-                  "10px 8px",
-
-                border:
-                  "1px solid var(--line)",
-
-                borderRadius:
-                  "12px",
-
-                textAlign:
-                  "center",
-
-                background:
-                  "var(--soft)",
-              }}
-            >
-
-              <div
-                style={{
-                  color:
-                    "var(--pink)",
-
-                  fontSize:
-                    "0.75rem",
-
-                  fontWeight:
-                    900,
-
-                  marginBottom:
-                    "4px",
-                }}
-              >
-                3
-              </div>
-
-
-              <div
-                style={{
-                  fontSize:
-                    "0.78rem",
-
-                  fontWeight:
-                    800,
-
-                  lineHeight:
-                    1.25,
-                }}
-              >
-                Play Together
-              </div>
-
-            </div>
-
-          </div>
-
-
-          {/* ===============================================
-              Create Room
-          =============================================== */}
-
           <button
             type="button"
             className="btn-primary"
@@ -729,7 +468,7 @@ export default function HomeHero() {
             {busy ===
             "create"
               ? "Creating…"
-              : "Create Room"}
+              : "Create a free room →"}
           </button>
 
 

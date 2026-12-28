@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import Header from "@/components/Header";
-import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
 import ProductionAnalytics from "@/components/ProductionAnalytics";
 
@@ -56,7 +55,6 @@ export default function RootLayout({
     <html lang="en">
 
       <body data-clarity-mask="true">
-        <AnnouncementBar />
 
         <Header />
 
