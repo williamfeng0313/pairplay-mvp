@@ -35,7 +35,8 @@ async function openCheckout(txn:string,token:string){
 export default function Membership(){
   const [account,setAccount]=useState<Account>();
   const [selected,select]=useState<Paid>("plus");
-  const [email,setEmail]=useState(""),[code,setCode]=useState(""),[sent,setSent]=useState(false);
+  const [freshToken,setFreshToken]=useState("");
+  const [saved,setSaved]=useState(false);
   const [invite,setInvite]=useState(""),[joining,setJoining]=useState("");
   const [demo,setDemo]=useState<"start"|"email"|"checkout"|"done">("start");
   const [busy,setBusy]=useState(false),[error,setError]=useState("");
@@ -65,6 +66,7 @@ export default function Membership(){
         const {data,error}=await loginClient().auth.exchangeCodeForSession(callback,{flowId});
         if(error||!data.session)throw Error("This link could not sign you in. Request a new link and open it in this browser.");
         await api("session",{token:data.session.access_token});
+        setFreshToken(data.session.access_token);
       }catch(err){
         await refresh();
         throw err;
@@ -79,13 +81,8 @@ export default function Membership(){
   }
   function accountAction(action:string){
     void run(async()=>{
-      if(action==="send"){
-        const {error}=await loginClient().auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:"https://twolumi.com/membership"}});
-        if(error)throw Error("Could not send email. Check the email or try again later.");
-        setSent(true);return;
-      }
       if(action==="refresh"){await refresh();return}
-      const data=await api(action, action==="verify"?{email:email.trim(),code}:action==="join"?{code:joining.trim()}:{tier:selected});
+      const data=await api(action, action==="join"?{code:joining.trim()}:{tier:selected});
       if(action==="checkout"){await openCheckout(data.txn!,data.token!);return}
       if(action==="portal"&&data.url){
         const url=new URL(data.url);
@@ -93,7 +90,7 @@ export default function Membership(){
         return;
       }
       if(action==="invite"){setInvite(data.code!);return}
-      setInvite("");setJoining("");setEmail("");setCode("");setSent(false);await refresh();
+      setInvite("");setJoining("");setFreshToken("");setSaved(false);await refresh();
     })
   }
   return <main className={s.page} data-clarity-mask="true">
@@ -128,15 +125,26 @@ export default function Membership(){
       {demo!=="start"&&<button className={s.minor} onClick={()=>setDemo("start")}>Reset demo</button>}
     </section>}
     {account?.mode==="test"&&<section className={s.panel}>
-      {!account.email?<><h2>Verify your email</h2>
-        <p>Your email goes to Supabase to create or access your account. Sign-in lasts up to one hour.</p>
-        <label>Email<input type="email" autoComplete="email" value={email} disabled={sent||busy} onChange={e=>setEmail(e.target.value)}/></label>
-        {!sent?<button disabled={busy||!email.trim()} onClick={()=>accountAction("send")}>Send sign-in email</button>:<>
-          <p>Open the latest sign-in link in this browser. If you received a numeric code instead, enter it below.</p><label>One-time email code<input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)}/></label>
-          <button disabled={busy||!code} onClick={()=>accountAction("verify")}>Verify email</button>
-          <button disabled={busy} className={s.minor} onClick={()=>{setSent(false);setCode("")}}>Change email or resend</button></>}
+      {!account.email?<><h2>Log in to continue</h2>
+        <p><a href="/login">Log in with your password</a> · <a href="/signup">Create an account</a></p>
       </>:<>
         <h2>{plans[current].name} · Test account</h2><p>{account.email}</p>
+        {freshToken&&<details open><summary>Set or reset password (optional)</summary>
+          <form onSubmit={e=>{
+            e.preventDefault();
+            const form=e.currentTarget;
+            const password=String(new FormData(form).get("password")||"");
+            void run(async()=>{
+              const res=await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL+"/auth/v1/user",{
+                method:"PUT",redirect:"error",headers:{apikey:process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,Authorization:"Bearer "+freshToken,"Content-Type":"application/json"},body:JSON.stringify({password})});
+              if(!res.ok)throw Error("Could not set password. Try a different password or request a fresh login link.");
+              form.reset();setFreshToken("");setSaved(true);
+            });
+          }}>
+            <label>New password (8+ characters)<input required minLength={8} name="password" type="password" autoComplete="new-password"/></label>
+            <button disabled={busy}>Save password</button>
+          </form></details>}
+        {saved&&<p role="status">Password saved. Use it next time you log in.</p>}
         {current==="free"?<>
           <p>Paddle Sandbox · {plans[selected].name} · {price(selected)} USD monthly until canceled. Use test details only. After payment, refresh to confirm your subscription.</p>
           <button disabled={busy} onClick={()=>accountAction("checkout")}>Open Paddle test checkout</button>

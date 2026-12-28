@@ -10,3 +10,4 @@
 .card button{background:#6735ab;color:white;border:0;cursor:pointer;font-weight:700;margin-top:14px}
 .card button:disabled{opacity:.6}
 .card [role=alert]{color:#912543}
+.card input{box-sizing:border-box;margin-bottom:12px}.card button.alt{color:#6735ab;background:transparent;text-decoration:underline;padding:6px}
