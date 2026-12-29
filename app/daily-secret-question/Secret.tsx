@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import PartnerInvite from "@/components/PartnerInvite";
+import DailyCard from "@/components/DailyCard";
 import Link from "next/link";
 import s from "../together.module.css";
 
@@ -22,7 +24,7 @@ export default function Secret({ children }: { children: React.ReactNode }){
   const [answer,setAnswer]=useState("");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
-  const [notice,setNotice]=useState("");
+
   const [recent,setRecent]=useState("");
   const [expired,setExpired]=useState(false);
   const waiting=room?.role==="owner" && !room.mine;
@@ -65,7 +67,7 @@ export default function Secret({ children }: { children: React.ReactNode }){
     try{
       const r=await request({action:room.id?"answer":"create",id:room.id,today:room.today,answer});
       history.replaceState(null,"","#"+r.id);
-      setRoom(r);setAnswer("");setNotice("");
+      setRoom(r);setAnswer("");
       localStorage.setItem(last,r.id+":"+r.expires);
     }catch(e){setError((e as Error).message)}
     finally{setBusy(false)}
@@ -83,8 +85,8 @@ export default function Secret({ children }: { children: React.ReactNode }){
         </div>:waiting?<>
           <p>Your answer is locked. Send this link privately. The first person to answer gets the second seat.</p>
           <input aria-label="Invitation link" onFocus={e=>e.target.select()} readOnly value={url}/>
-          <button onClick={async()=>{try{await navigator.clipboard.writeText(url);setNotice("Invitation copied.")}catch{setNotice("Select the link above to copy it.")}}}>Copy invitation</button>
-          <p role="status">{notice} Waiting for your partner… This page checks every 15 seconds.</p>
+          <PartnerInvite url={url}/>
+          <p role="status">Waiting for your partner… This page checks every 15 seconds.</p>
         </>:<form onSubmit={e=>{e.preventDefault();submit()}}>
           <p>{room.id?"Your partner has answered. Submit yours to reveal both.":"Answer first, then invite your partner. Both replies stay hidden until the second answer is in."}</p>
           <label>Your answer<textarea rows={4} required maxLength={500} value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="A little thing I’ve been thinking about…"/></label>
@@ -92,6 +94,7 @@ export default function Secret({ children }: { children: React.ReactNode }){
           <button disabled={busy||!answer.trim()}>{busy?"Saving…":room.id?"Lock & reveal both":"Lock my answer & get link"}</button>
         </form>}
         <small>{room.expires?"Closes "+new Date(room.expires).toLocaleString():"New question at midnight UTC · Invitations last 48 hours."} Return in this browser. Each partner needs a separate browser or device. Replies are stored on our server. Avoid sensitive details.</small>
+        <DailyCard key={room.question} question={room.question}/>
         {recent&&<p><a href={"#"+recent}>Reopen your last round →</a></p>}
       </>:!error&&<p>Opening your question…</p>}
       {error&&<p role="alert">{error} <button onClick={()=>location.reload()}>Retry</button></p>}

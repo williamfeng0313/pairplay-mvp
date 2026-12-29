@@ -55,7 +55,7 @@ export default function ShareResultCard({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setPageUrl(window.location.href);
+      setPageUrl(window.location.origin + window.location.pathname + "?utm_source=share&utm_medium=referral&utm_campaign=result_card");
     }
   }, []);
 
@@ -152,7 +152,7 @@ export default function ShareResultCard({
         await navigator.share({
           files: [file],
           title: "TwoLumi",
-          text,
+          text: text + " " + pageUrl,
         });
 
         setStatus("Shared.");
@@ -181,7 +181,7 @@ export default function ShareResultCard({
      * 退化为直接下载图片。
      */
     handleDownload();
-  }, [fileName, gameSlug, handleDownload, shareText]);
+  }, [fileName, gameSlug, handleDownload, shareText, pageUrl]);
 
   const handleCopyLink = useCallback(async () => {
     const text = `${shareText ?? "Play this with me on TwoLumi"} ${pageUrl}`;

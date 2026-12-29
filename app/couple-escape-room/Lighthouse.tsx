@@ -1,6 +1,7 @@
 "use client";
 import {useState,useEffect,useRef} from "react";
-import {Copy,post,useLink} from "../keepsake";
+import PartnerInvite from "@/components/PartnerInvite";
+import {post,useLink} from "../keepsake";
 import s from "../keepsake.module.css";
 type Room={invite?:boolean;waiting?:boolean;done?:boolean;elapsed?:number;started?:number;now?:number;
   stage:number;role:string;name:string;story:string;clue:string;hint:string;ready:boolean;other:boolean;wrong:boolean};
@@ -67,7 +68,7 @@ export default function Lighthouse(){
       <small>Call or message each other to trade clues. Both players must enter the correct code. Rooms close after 24 hours.</small>
     </>:!room?!error&&<p>Finding the lighthouse…</p>:room.waiting?<><h2>Waiting for your Keeper</h2>
       <p>Send this link privately. Your partner must open it in another browser and tap Join. The clock starts when they do.</p>
-      <Copy url={location.href}/><small>Keep this tab or bookmark the link. Stay in this browser to resume.</small>
+      <input aria-label="Private link" readOnly value={location.origin+location.pathname+location.hash} onFocus={e=>e.currentTarget.select()}/><PartnerInvite url={location.origin+location.pathname+location.hash}/><small>Keep this tab or bookmark the link. Stay in this browser to resume.</small>
     </>:room.done?<><h2>The light is back!</h2><p>The beam sweeps over the bay. Two shadows meet at the pier.</p>
       <div className={s.result}>5 / 5 locks · {clock(room.elapsed!)}</div>
       <button disabled={busy} onClick={()=>act("create")}>Play again with new codes</button>
