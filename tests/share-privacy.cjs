@@ -23,3 +23,9 @@ Object.defineProperty(globalThis,"navigator",{value:nav,configurable:true});
  assert(!/Private answer|roomSecret/.test(JSON.stringify([sent,events,drawArgs])));
  console.log("PASS: private invite, copy fallback, canceled share, card file, no private data in public share");
 })().catch(e=>{console.error(e);process.exitCode=1});
+const resultSource=fs.readFileSync("components/ShareResultCard.tsx","utf8");
+assert(!resultSource.includes("location."),"Do not include private room paths in shared results");
+const getURL=new Function("gameSlug",resultSource.slice(resultSource.indexOf("const publicPath"),resultSource.indexOf(";",resultSource.indexOf("const pageUrl"))+1)+"return pageUrl");
+for(const [slug,path] of [["partner-quiz","/couple-quiz"],["couple-compatibility","/couple-compatibility-test"],["days-together","/days-together"],["room/SECRET","/games"]]){
+ const link=new URL(getURL(slug));assert.equal(link.pathname,path);assert.equal(link.host,"twolumi.com");assert(!link.href.includes("SECRET"));
+}

@@ -40,9 +40,10 @@ export default function ShareResultCard({
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState("");
 
-  const [pageUrl, setPageUrl] = useState(
-    "https://twolumi.com"
-  );
+  const publicPath = gameSlug === "couple-compatibility" ? "/couple-compatibility-test" :
+    gameSlug === "partner-quiz" ? "/couple-quiz" :
+    gameSlug === "days-together" ? "/days-together" : "/games";
+  const pageUrl = "https://twolumi.com" + publicPath + "?utm_source=share&utm_medium=referral&utm_campaign=result_card";
 
   /*
    * 序列化数据，避免父组件每次渲染
@@ -53,11 +54,7 @@ export default function ShareResultCard({
     [data]
   );
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setPageUrl(window.location.origin + window.location.pathname + "?utm_source=share&utm_medium=referral&utm_campaign=result_card");
-    }
-  }, []);
+
 
   /*
    * 挂载即渲染预览，并预先导出 PNG。
