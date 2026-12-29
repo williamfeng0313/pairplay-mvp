@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {Copy,post,useLink} from "../keepsake";
+import {letters} from "../open-when-letter-ideas/letters";
 import s from "../keepsake.module.css";
 
 const occasions=["you miss me","you can’t sleep","you need a little courage","we’ve had a hard day","you want to smile","the time comes"];
@@ -26,6 +27,11 @@ export default function Letter(){
     const timer=setInterval(()=>setRemaining(due-Date.now()),1000);
     return ()=>clearInterval(timer);
   },[info]);
+  useEffect(()=>{
+    if(location.hash)return;
+    const sample=letters[Number(new URLSearchParams(location.search).get("example"))-1];
+    if(sample){setText(prev=>prev||sample[1]);setOccasion(sample[2])}
+  },[]);
   async function seal(){
     setBusy(true);setError("");
     try{

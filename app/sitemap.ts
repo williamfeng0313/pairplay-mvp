@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/time-zone-date-ideas",
     "/video-call-date-ideas",
     "/open-when",
+    "/open-when-letter-ideas",
     "/couple-escape-room",
     "/games",
     "/couple-card-game",

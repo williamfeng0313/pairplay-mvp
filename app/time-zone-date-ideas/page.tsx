@@ -26,6 +26,7 @@ export default function TimeZoneDates(){
       <h2>What should I text to suggest it?</h2>
       <blockquote>Can I take you on a tiny date this week? I’ll send three sounds before bed. You can guess when you wake up. If Sunday works, let’s do breakfast and dinner together for 15 minutes.</blockquote>
       <p>Prefer a written prompt? <Link href="/daily-secret-question">Answer a question separately</Link>. If you have more time together, try a <Link href="/video-call-date-ideas">video call date</Link> or a <Link href="/couple-escape-room">two-player escape room</Link>.</p>
+    <p>Missing a call? Try an <Link href="/open-when-letter-ideas#letter-7">Open When letter for a canceled date</Link>.</p>
     </article>
     <DateClock/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:title,url,itemListElement:ideas.map(([name,,description],i)=>({"@type":"ListItem",position:i+1,name,description,url:url+"#idea-"+(i+1)}))})}}/>
