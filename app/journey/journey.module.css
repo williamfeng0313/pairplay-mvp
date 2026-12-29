@@ -1,0 +1,26 @@
+.page{max-width:800px;margin:36px auto 80px;padding:0 16px;color:#382743;line-height:1.55}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:36px 40% 36px 6%;background:linear-gradient(115deg,#ffe8e3,#ffdfde 45%,#dec8ff);border-radius:28px 28px 0 0}
+.hero svg{position:absolute;width:42%;bottom:0;right:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 16%)}
+.page span{color:#833755;letter-spacing:.12em;font-size:12px;text-transform:uppercase;font-weight:800}
+.hero h1,.sheet h2{font:600 clamp(30px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:14px 0}
+.hero p{margin:0}
+.sheet{background:white;padding:22px 6% 36px;border-radius:0 0 28px 28px;border:1px solid #efdfeb;box-shadow:var(--shadow)}
+.sheet h2{font-size:clamp(25px,4vw,33px);margin:8px 0 22px}
+.sheet summary,.sheet button{cursor:pointer;font:inherit;font-weight:650;color:#603c80}
+.sheet summary{padding:10px 0}
+.sheet details{border-block:1px solid #f0e6ef}
+.sheet button{background:#f7f2fa;border:1px solid transparent;padding:10px 15px;border-radius:22px;margin:4px 6px 4px 0;font-size:15px}
+.sheet button:disabled{opacity:.5;cursor:default}
+.sheet button:hover:not(:disabled){border-color:#8151ab}
+.sheet button[aria-pressed=true],.sheet button[aria-current],.sheet .save{background:#633b91;color:white}
+.row{display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-bottom:16px}
+.grid button{margin:0;padding:9px 0;font-size:14px}
+.sheet fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+.sheet legend,.sheet label{display:block;font-weight:700;margin-bottom:8px}
+.sheet textarea{font:inherit;background:#fffbf9;border:1px solid #d8c2d6;border-radius:14px;resize:vertical;padding:15px;width:100%;color:inherit}
+.sheet p,.foot{font-size:14px;color:#64546b;margin:10px 0 16px}
+.sheet .hint,.sheet p[aria-live]:not(:empty){padding:15px;background:#fff2ef;border-radius:14px;font-size:16px;color:#593746}
+.foot{text-align:center;padding:16px}
+.foot a{color:#633b91;text-decoration:underline}
+@media(max-width:600px){.hero{padding:25px 6% 115px}.hero svg{width:165px}.page{margin-top:16px}.sheet button{font-size:14px;padding:10px}.grid button{padding:10px 0;font-size:12px}}

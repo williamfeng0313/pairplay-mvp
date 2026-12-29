@@ -34,6 +34,7 @@ export default function HomePage() {
 
 
 
+      <p className="container" style={{textAlign:"center",marginBottom:30}}>A quiet moment on your own? <a style={{color:"#633b91",fontWeight:700}} href="/journey">Start a free 30-day journal →</a></p>
       {/* Today's Question */}
       <TodayQuestion />
 

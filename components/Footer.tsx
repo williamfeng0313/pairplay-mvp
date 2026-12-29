@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <div>© {new Date().getFullYear()} TwoLumi. Made for two.</div>
         <div className="footer-links">
+          <a href="/journey">30-day journal</a>
           <Link href="/days-together">Days Together</Link>
           <Link href="/games-for-new-couples">
             New Couples

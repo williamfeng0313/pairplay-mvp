@@ -65,6 +65,8 @@ export default function PrivacyPage() {
               1. Overview
             </h2>
 
+            <h3>Journey journal</h3>
+            <p>Saved moods and notes stay in local storage in this browser profile, separate from your account. They remain after logout and may be visible to other people using the same profile. Delete entries individually or clear site data to remove them. The optional AI conversation starter uses the public question and our message helper usage controls. It does not send your mood or notes to the AI or your partner.</p>
             <h3>Membership preview</h3>
             <p>The demo uses a fictional email and creates no account. Supabase manages account verification. Resend delivers sign-up and login emails using your email address. A temporary verification value stays in browser storage during login, and a secure sign-in cookie lasts up to one hour. Paddle processes test checkout data. We store account IDs, test transaction references and optional partner links in Cloudflare D1. Invitation codes are stored as hashes and expire after 24 hours. A shared allowance does not share messages. No live payments are accepted.</p>
             <h3>Message Helper</h3>
