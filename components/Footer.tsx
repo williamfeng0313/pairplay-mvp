@@ -14,6 +14,8 @@ export default function Footer() {
             Married Couples
           </Link>
           <Link href="/about">About</Link>
+          <Link href="/membership">Membership &amp; pricing</Link>
+          <Link href="/refund-policy">Refund policy</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </div>

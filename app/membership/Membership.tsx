@@ -164,6 +164,6 @@ export default function Membership(){
     </section>}
     {busy&&<p role="status">Working…</p>}
 
-    <a href="/privacy">Privacy</a>
+    <nav aria-label="Membership policies"><a href="/refund-policy">Refund policy</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></nav>
   </main>
 }

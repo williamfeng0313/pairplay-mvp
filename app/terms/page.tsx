@@ -48,12 +48,19 @@ export default function TermsPage() {
           </p>
 
           <p className="game-sub">
-            Last updated: August 27, 2026
+            Last updated: December 29, 2026
           </p>
 
         </header>
 
         <div className="game-page-content">
+          <section className="content-card">
+            <h2>TwoLumi membership preview</h2>
+            <p>TwoLumi offers a free service and a preview of monthly Plus and Couple plans.
+              The <a href="/membership">membership page</a> shows proposed prices and features.
+              Simulated checkouts and Paddle test transactions do not charge you or create a paid subscription.</p>
+            <p>See our <a href="/refund-policy">refund policy</a> for help with a charge you do not recognize.</p>
+          </section>
 
           {/* ==============================
               1. Acceptance
