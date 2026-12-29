@@ -12,7 +12,7 @@ export default function Page() {
     <section className={s.sheet} data-clarity-mask="true">
       <div className={s.tag}>LONG-DISTANCE COUPLES · MESSAGE HELPER</div>
       <h1>Find the words.</h1>
-      <p>Rewrite a message, start a conversation or plan a virtual date. Use free templates or choose AI help in English.</p>
+      <p>Draft a message to your partner, start a conversation or plan a virtual date together. Use free templates or choose AI help in English. You decide what to share.</p>
       <Helper />
     </section>
     <h2>What can I say after a missed call?</h2>

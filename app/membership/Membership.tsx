@@ -98,22 +98,27 @@ export default function Membership(){
     {error&&<p role="alert">{error}</p>}
     <header className={s.panel}>
       <span className={s.kicker}>TWOLUMI · {account?.mode==="test"?"PADDLE SANDBOX":"MEMBERSHIP PREVIEW"}</span>
-      <h1>More time for two.</h1>
-      <p>Start free. Try a monthly plan for more AI messages, conversation ideas and virtual dates.</p>
-      <strong>No real payments. Prices and limits are proposed.</strong>
+      <h1>Membership &amp; pricing</h1>
+      <p>Play games and use templates for free. Plus and Couple raise the daily limit for AI help with message drafts, conversation starters and activities for you and your partner.</p>
+      <strong>Preview only. These monthly prices and limits are proposed. No real payments or renewals.</strong>
     </header>
     <section className={s.grid} aria-label="Monthly plans">
       {(Object.keys(plans) as Tier[]).map(key=><article key={key} className={s.plan} data-selected={key===selected}>
         <h2>{plans[key].name}</h2>
         <div><strong>{price(key)}</strong> USD / month</div>
-        <b>{plans[key].daily} AI requests per day{key==="couple"?" · shared":""}</b>
+        <b>Up to {plans[key].daily} AI requests per day{key==="couple"?" · shared":""}</b>
         <p>{plans[key].copy}</p>
         {key==="free"?<a href="/ai-message-helper">Use free tools →</a>:
           <button aria-pressed={key===selected} disabled={busy||current!=="free"} className={selected===key?"":s.minor}
             onClick={()=>{select(key);setDemo("start");setError("")}}>{selected===key?"Selected":"Choose"} {plans[key].name}</button>}
       </article>)}
     </section>
-    <small>All plans share a site limit of 100 requests per day. Limits reset at 00:00 UTC. Templates remain free. A Couple membership shares a quota, never your drafts.</small>
+    <section className={s.panel} aria-labelledby="usage-heading">
+      <h2 id="usage-heading">How daily limits work</h2>
+      <p>All plans draw from the same pool of 100 cloud AI requests per day. If the pool runs out, AI requests pause even if you have some left. Limits reset at 00:00 UTC. Free templates and games stay available.</p>
+      <p>On Couple, invite your partner with a private code. If you use 12 of your 30 requests, you have 18 left between you. Linking accounts does not share your drafts.</p>
+      <a href="/ai-message-helper">Try the Message Helper</a> · <a href="/refund-policy">Refund policy</a>
+    </section>
     {preview&&<section className={s.panel}>
       <span className={s.kicker}>INTERACTIVE DEMO · NO ACCOUNT REQUIRED</span>
       <h2>{plans[selected].name} · {price(selected)} USD / month</h2>

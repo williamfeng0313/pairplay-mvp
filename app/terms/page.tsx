@@ -56,7 +56,10 @@ export default function TermsPage() {
         <div className="game-page-content">
           <section className="content-card">
             <h2>TwoLumi membership preview</h2>
-            <p>TwoLumi offers a free service and a preview of monthly Plus and Couple plans.
+            <p>TwoLumi provides browser games and writing tools for existing partners. You choose whom to invite.
+              We do not offer matchmaking, introductions to strangers or professional counseling.</p>
+            <p>The proposed monthly Plus and Couple plans increase the daily limit for AI writing and activity suggestions.
+              Plus covers one account. Couple shares a limit between two linked accounts.
               The <a href="/membership">membership page</a> shows proposed prices and features.
               Simulated checkouts and Paddle test transactions do not charge you or create a paid subscription.</p>
             <p>See our <a href="/refund-policy">refund policy</a> for help with a charge you do not recognize.</p>

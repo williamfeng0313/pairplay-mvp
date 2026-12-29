@@ -429,7 +429,7 @@ export default function HomeHero() {
 
 
           <p className="hero-copy">
-            Start a private game on two phones. Send your partner the six-character code and choose a game together. No signup or download.
+            Play a private game with your partner on two phones. Share a six-character room code to get started. No signup or download.
           </p>
 
 
