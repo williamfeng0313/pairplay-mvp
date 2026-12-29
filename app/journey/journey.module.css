@@ -24,3 +24,11 @@
 .foot{text-align:center;padding:16px}
 .foot a{color:#633b91;text-decoration:underline}
 @media(max-width:600px){.hero{padding:25px 6% 115px}.hero svg{width:165px}.page{margin-top:16px}.sheet button{font-size:14px;padding:10px}.grid button{padding:10px 0;font-size:12px}}
+.identity,.partner,.entry{overflow-wrap:anywhere}
+.identity{font-size:14px;font-weight:650;color:#614284}
+.partner{margin:8px 0 15px}
+.partner input{display:block;width:100%;border:1px solid #d8c2d6;border-radius:12px;font:inherit;font-size:16px;padding:12px;margin:6px 0;background:white;color:inherit}
+.partner label{margin-top:16px}
+.entry{white-space:pre-wrap;background:#fff6f2;border-radius:14px;padding:14px}
+.sheet a{color:#65369b;text-decoration:underline}
+.sheet [role=alert]{color:#9b2345;background:#fff0f4;padding:14px;border-radius:12px}

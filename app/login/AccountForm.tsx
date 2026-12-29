@@ -15,7 +15,7 @@ export default function AccountForm({signup=false}:{signup?:boolean}){
     let alive=true;
     async function check(){
       const res=await fetch("/api/account",{cache:"no-store"});
-      if((await res.json()).signedIn&&alive)location.replace("/membership");
+      if((await res.json()).signedIn&&alive)location.replace(new URLSearchParams(location.search).get("next")==="journey"?"/journey":"/membership");
     }
     void check().catch(()=>{});
     return ()=>{alive=false};
@@ -42,7 +42,7 @@ export default function AccountForm({signup=false}:{signup?:boolean}){
       if(!data.session){setSent(true);return}
       const res=await fetch("/api/membership",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session",token:data.session.access_token})});
       if(!res.ok){setError("Session could not start. Please try again.");return}
-      location.replace("/membership");
+      location.replace(new URLSearchParams(location.search).get("next")==="journey"?"/journey":"/membership");
     }catch{setError("Couldn’t connect. Please try again.")}
     finally{setBusy(false)}
   }

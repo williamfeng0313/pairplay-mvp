@@ -6,7 +6,7 @@ const react={useState(v){let k=i++;if(!(k in hooks))hooks[k]=v;return [hooks[k],
 const m={}
 new Function("exports","require","localStorage","fetch","confirm",code)(m,id=>id==="react"?react:id.endsWith(".css")?{default:{}}:require(id),{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},async(url,opt)=>{sent=JSON.parse(opt.body);return Response.json({answer:"ok"})},()=>allow)
 function render(c,props){i=0;const nodes=[];function visit(n){if(Array.isArray(n))n.forEach(visit);else if(n?.props){nodes.push(n);visit(n.props.children)}}visit(c(props));return nodes}
-function load(){hooks=[];effects=[];render(m.default);effects[0]();const ed=render(m.default).find(n=>typeof n.type==="function");hooks=[];return ()=>render(ed.type,ed.props)}
+function load(){hooks=[];effects=[];render(m.LocalJournal);effects[0]();const ed=render(m.LocalJournal).find(n=>typeof n.type==="function");hooks=[];return ()=>render(ed.type,ed.props)}
 ;(async()=>{
 let page=load()
 const btn=label=>page().find(n=>n.type==="button"&&n.props.children===label).props.onClick

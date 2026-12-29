@@ -2,7 +2,7 @@ import Journal from "./Journal";
 import s from "./journey.module.css";
 
 const title="Long-distance relationship journal for couples";
-const description="Try 30 free prompts for couples living apart. Check in with your feelings, keep a note on this device and find a way to start your next call.";
+const description="Try 30 free prompts for couples living apart. Check in with your feelings, sync private notes or share one with your partner and find a way to start your next call.";
 export const metadata={title,description,alternates:{canonical:"https://twolumi.com/journey"},openGraph:{title,description,url:"https://twolumi.com/journey"}};
 
 export default function Journey(){

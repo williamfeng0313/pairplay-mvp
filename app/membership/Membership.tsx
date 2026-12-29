@@ -83,6 +83,9 @@ export default function Membership(){
     void run(async()=>{
       if(action==="refresh"){await refresh();return}
       const data=await api(action, action==="join"?{code:joining.trim()}:{tier:selected});
+      if(action==="logout"&&typeof BroadcastChannel!=="undefined"){
+        const channel=new BroadcastChannel("twolumi-signout");channel.postMessage("logout");channel.close();
+      }
       if(action==="checkout"){await openCheckout(data.txn!,data.token!);return}
       if(action==="portal"&&data.url){
         const url=new URL(data.url);
