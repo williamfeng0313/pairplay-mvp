@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>TwoLumi</title>
+  <defs>
+    <linearGradient id="rose" x2=".3" y2="1">
+      <stop stop-color="#ff4377"/>
+      <stop offset="1" stop-color="#dc1957"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rose)" d="M32 59C28 56 2 39 2 22 2 5 22 0 32 14 42 0 62 5 62 22 62 39 36 56 32 59Z"/>
+  <path fill="white" d="M44 13Q45.5 23.5 56 25 45.5 26.5 44 37 42.5 26.5 32 25 42.5 23.5 44 13Z"/>
+</svg>
