@@ -1,3 +1,4 @@
+import guide from "@/components/ActivityGuide.module.css";
 import Journal from "./Journal";
 import s from "./journey.module.css";
 
@@ -21,6 +22,22 @@ export default function Journey(){
       </svg>
     </header>
     <Journal/>
+    <section className={guide.guide} aria-labelledby="journal-guide">
+      <h2 id="journal-guide">What can I write in a long-distance relationship journal?</h2>
+      <p>Pick one ordinary moment you wish your partner had seen. Describe what happened, how you felt and one small thing you might like to do together. A few lines are enough.</p>
+      <h3>A sample entry after a missed call</h3>
+      <p>“I made pancakes at midnight after my shift. I nearly called to show you the first one stuck to the pan. I miss our messy breakfasts. Could we make the same recipe on Sunday, even if it’s dinner for you?”</p>
+      <h3>Three prompts for the days between visits</h3>
+      <ol>
+        <li>After saying goodbye, what part of our routine would I like to keep this week?</li>
+        <li>When our schedules clash, what could I send that needs no immediate reply?</li>
+        <li>Before our next visit, what would I love to leave unplanned?</li>
+      </ol>
+      <h3>Can my partner read my entries?</h3>
+      <p>When signed out, your notes stay in this browser. Signing in does not automatically upload earlier notes. With an account, a new saved entry is private until you choose “Share this entry” with a linked partner. That shares the saved mood and note for that day.</p>
+      <p>Choose “Stop sharing” to withdraw access. Saving an edit also makes the entry private again. Your partner may already have read or copied it.</p>
+      <p>Prefer to keep your journal private? Turn just one thought into a <a href="/ai-message-helper">message in your own words</a> or plan a <a href="/time-zone-date-ideas">date across time zones</a>.</p>
+    </section>
     <p className={s.foot}>For personal reflection. TwoLumi does not provide therapy. <a href="/privacy">Privacy</a> · <a href="/daily-secret-question">Try a question together →</a></p>
   </main>
 }

@@ -1163,6 +1163,11 @@ export default function GamesPage() {
 
         <div className={styles.seoGrid}>
           <div className={styles.seoCard}>
+            <h3>Couple Card Game</h3>
+            <p>Take turns drawing a card. On a video call, one person can read the prompt aloud and let the other answer first.</p>
+            <Link href="/couple-card-game">Draw a conversation card →</Link>
+          </div>
+          <div className={styles.seoCard}>
             <h3>Same Answer</h3>
             <p>Pick your answers in private, then compare choices across 12 quick rounds.</p>
             <Link href="/same-answer">Play Same Answer →</Link>

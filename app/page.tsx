@@ -119,6 +119,7 @@ export default function HomePage() {
                 Date Night Games
               </Link>
 
+              <Link className="pill" href="/couple-card-game">Conversation cards</Link>
               <Link className="pill" href="/ai-message-helper">Message helper</Link>
               <Link className="pill" href="/open-when">Open When letters</Link>
               <Link className="pill" href="/couple-search">Search all activities</Link>

@@ -89,6 +89,18 @@ export default function ActivityGuide({ slug }: { slug: Activity }) {
     <ol>{g.steps.map(step => <li key={step}>{step}</li>)}</ol>
     <h3>{g.tip}</h3>
     <p>{g.example}</p>
+    {slug === "couple-escape-room" && <>
+      <h3>Can we play without a voice call?</h3>
+      <p>Yes. Keep a text chat open alongside the game. Start each message with the lock number so a delayed reply won’t send you back to an earlier clue. Describe symbols from left to right and include repeated shapes.</p>
+      <h3>What if we get stuck?</h3>
+      <p>Swap jobs for a minute. Have the person who suggested the code read out the evidence while the other explains the order. Before entering it, compare your digits one at a time. For a shorter break, try <Link href="/this-or-that-for-couples">This or That</Link>.</p>
+    </>}
+    {slug === "daily-secret-question" && <>
+      <h3>How do we keep the conversation going after the reveal?</h3>
+      <p>Each pick one detail from the other person’s answer. Try asking “What happened just before that?” or “What would we do differently next time?” If your partner is asleep, leave a voice note they can hear in the morning.</p>
+      <h3>What if I want to think before I reply?</h3>
+      <p>Write a private reflection in <Link href="/journey">your relationship journal</Link> first. If you would rather talk live, draw a <Link href="/couple-card-game">conversation card</Link> on your next call. Keep the invitation link between the two of you.</p>
+    </>}
     <Link href={g.next}>{g.label} →</Link>
   </section>;
 }
