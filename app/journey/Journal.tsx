@@ -54,10 +54,10 @@ function read():Book{
  return data;
 }
 
-type Cloud={account:string,email:string,pair:string|null,pending:string|null,entries:(Entry&{day:number})[],received:(Entry&{day:number})[]};
-async function api(body:object){
- const r=await fetch("/api/journey",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)});
- if(r.status===401&&!("account" in body))return null;
+type Cloud={version:string,account:string,email:string,pair:string|null,pending:string|null,entries:(Entry&{day:number})[],received:(Entry&{day:number})[]};
+async function api(body:object,signal?:AbortSignal){
+ const r=await fetch("/api/journey",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:signal?AbortSignal.any([signal,AbortSignal.timeout(23000)]):AbortSignal.timeout(18000)});
+ if(r.status===401&&(!("account" in body)||("action" in body&&body.action==="watch")))return null;
  const data=await r.json();
  if(!r.ok)throw Error(data.error||"Sync failed. Please retry.");
  return data;
@@ -69,6 +69,7 @@ export default function Journal(){
  const [code,invite]=useState("");
  const [day,select]=useState(0);
  const [version,bump]=useState(0);
+ const [offline,setOffline]=useState(false);
  useEffect(()=>{
    let alive=true;
    api({action:"load"}).then((data:Cloud|null)=>{
@@ -88,12 +89,51 @@ export default function Journal(){
    if(!cloud)return;
    let alive=true;
    const lock=()=>{if(alive){setCloud(undefined);invite("");report("Your session changed. Log in again to access your journal.")}};
-   const check=()=>{void api({action:"identity"}).then(data=>{if(data?.account!==cloud.account)lock()}).catch(()=>{})};
+   const current=cloud;
+   let request:AbortController|undefined,timer:number|undefined;
+   let backoff=1500;
+   function stop(){
+     request?.abort();window.clearTimeout(timer);
+   }
+   async function follow(){
+     if(!alive||busy||document.hidden)return;
+     const controller=new AbortController();
+     request=controller;
+     const {signal}=controller;
+     try{
+       const event=offline?{changed:true}:await api({action:"watch",account:current.account,version:current.version},signal);
+       if(!alive||signal.aborted)return;
+       if(!event){lock();return}
+       if(event.changed||offline){
+         const next:Cloud|null=await api({action:"load"},signal);
+         if(!alive||signal.aborted)return;
+         if(!next||next.account!==current.account){lock();return}
+         if(current.pending!==next.pending)invite("");
+         setOffline(false);setCloud(next);
+         return;
+       }
+       backoff=1500;
+       timer=window.setTimeout(follow,100);
+     }catch{
+       if(!alive||signal.aborted)return;
+       setOffline(true);
+       timer=window.setTimeout(follow,backoff);
+       backoff=Math.min(15000,backoff*2);
+     }
+   }
+   function resume(){
+     stop();
+     if(document.hidden||!navigator.onLine){setOffline(true);return}
+     void follow();
+   }
    const channel=typeof BroadcastChannel==="undefined"?null:new BroadcastChannel("twolumi-signout");
    if(channel)channel.onmessage=lock;
-   window.addEventListener("focus",check);
-   return ()=>{alive=false;channel?.close();window.removeEventListener("focus",check)};
- },[cloud]);
+   document.addEventListener("visibilitychange",resume);
+   window.addEventListener("online",resume);
+   window.addEventListener("offline",resume);
+   resume();
+   return ()=>{alive=false;stop();channel?.close();document.removeEventListener("visibilitychange",resume);window.removeEventListener("online",resume);window.removeEventListener("offline",resume)};
+ },[cloud,busy,offline]);
  async function update(action:string,fields:object={}){
    if(!cloud||busy)return;
    wait(true);report("");
@@ -105,7 +145,7 @@ export default function Journal(){
      const data:Cloud|null=await api({action:"load"});
      if(!data||data.account!==cloud.account){setCloud(undefined);invite("");report("Your session changed. Log in again.");return}
      if(!data.pending||action==="refresh")invite("");
-     setCloud(data);bump(v=>v+1);
+     setOffline(false);setCloud(data);bump(v=>v+1);
    }catch(e){report(e instanceof Error?e.message:"Unable to sync. Retry.")}
    finally{wait(false)}
  }
@@ -114,11 +154,11 @@ export default function Journal(){
  const book=Object.fromEntries(cloud.entries.map(e=>[e.day,e]));
  return <section className={s.sheet} data-clarity-mask="true">
    <div className={s.identity}>☁ &nbsp; Account journal · {cloud.email}</div>
-   <p>Saved entries sync to your account. Only entries you choose to share are visible to your linked partner.</p>
+   <p role="status">{offline?"Reconnecting… Shared entries are hidden until sync resumes.":"Auto-sync on · Only entries you choose to share are visible to your partner."}</p>
 
    {error&&<p role="alert">{error} <a href="/journey">Reload</a></p>}
    <fieldset disabled={busy}>
-    <Editor key={day+"-"+version} {...{book,day,select,cloud,update,code}} ready setBook={()=>{}}/>
+    <Editor key={day+"-"+version} {...{book,day,select,cloud:offline?{...cloud,received:[]}:cloud,update,code}} ready setBook={()=>{}}/>
    </fieldset>
    {busy&&<p role="status">Syncing…</p>}
  </section>
@@ -134,7 +174,7 @@ function Partner({cloud,code,update,dirty}:{cloud:Cloud,code:string,update:Updat
     <summary>{pair?"Partner linked · "+received.length+" shared with you":"Connect with your partner"}</summary>
     {dirty&&<p>Save your changes before updating your connection.</p>}
     <fieldset disabled={dirty}>
-    {pair?<><p>Compare connection ID <b>{pair.slice(0,8)}</b> with your partner before sharing. Linking alone reveals no entries. Refresh to see changes.</p>
+    {pair?<><p>Compare connection ID <b>{pair.slice(0,8)}</b> with your partner before sharing. Linking alone reveals no entries. Changes appear automatically while this page is open.</p>
       {received.map(e=><details key={e.day}><summary>Day {e.day+1} · {new Date(e.date).toLocaleDateString()}</summary><b>{prompts[e.day]}</b><p className={s.entry}>{e.mood}{"\n"}{e.note}</p></details>)}
       <button onClick={()=>confirm("End this link and revoke access to all entries in both directions? Your own entries stay saved.")&&update("disconnect",{pair})}>Unlink partner</button></>:
      <><p>Use your partner’s verified TwoLumi email. Send the one-time code privately yourself. It expires in 24 hours. Linking never shares entries automatically.</p>
@@ -172,12 +212,18 @@ export function LocalJournal(){
  </section>
 }
 function Editor({day,book,ready,select,setBook,cloud,update,code}:{cloud?:Cloud,update?:Update,code?:string,day:number,book:Book,ready:boolean,select:(n:number)=>void,setBook:(b:Book)=>void}){
- const saved=book[day];
+ const latest=book[day];
+ const [base,setBase]=useState(latest);
+ const saved=cloud?base:latest;
  const [mood,feel]=useState(saved?.mood??"");
  const [note,write]=useState(saved?.note??"");
  const [status,say]=useState("");
  const [answer,reply]=useState("");
  const [busy,wait]=useState(false);
+ const changed=!!cloud&&latest?.rev!==base?.rev;
+ function acceptLatest(){
+   setBase(latest);feel(latest?.mood??"");write(latest?.note??"");say("");
+ }
  const dirty=note!==(saved?.note??"")||mood!==(saved?.mood??"");
  useEffect(()=>{
    if(!dirty)return;
@@ -185,6 +231,7 @@ function Editor({day,book,ready,select,setBook,cloud,update,code}:{cloud?:Cloud,
    window.addEventListener("beforeunload",warn);
    return ()=>window.removeEventListener("beforeunload",warn);
  },[dirty]);
+ if(changed&&!dirty)acceptLatest();
  function go(n:number){
    if(n!==day&&(!dirty||confirm("Discard unsaved changes and switch days?")))select(n);
  }
@@ -226,9 +273,15 @@ function Editor({day,book,ready,select,setBook,cloud,update,code}:{cloud?:Cloud,
    {mood&&<p className={s.hint}>{replies[moods.indexOf(mood)]}</p>}
    <label htmlFor="note">A note for yourself</label>
    <textarea id="note" disabled={!ready} value={note} onChange={e=>{write(e.target.value);say("")}} maxLength={3000} rows={5} spellCheck={false} autoComplete="off" placeholder="One moment I want to remember…"/>
-   {cloud?<p>{saved?.shared?"Shared with your partner. Saving edits makes this entry private again.":"Private to your account. Saving syncs the mood and note to your devices."} Refresh to load changes from another device.</p>:<p>Only saved in this browser. Anyone using this browser profile can read it, even after logout. Clearing site data erases entries. Nothing is sent to your partner.</p>}
-   <button className={s.save} disabled={!ready||!dirty||(!note.trim()&&!mood)} onClick={()=>save()}>Save check-in</button>
-   {saved&&<button onClick={()=>save(true)}>Delete entry</button>}
+   {cloud?<p>{latest?.shared?"Shared with your partner. Saving edits makes this entry private again.":"Private to your account. Saving syncs the mood and note to your devices."} Saved changes sync automatically.</p>:<p>Only saved in this browser. Anyone using this browser profile can read it, even after logout. Clearing site data erases entries. Nothing is sent to your partner.</p>}
+   {changed&&dirty&&<div role="alert">
+     This day changed on another device. Your draft is still here.
+     <p className={s.entry}>{latest?[latest.mood,latest.note].join("\n"):"The saved entry was deleted."}</p>
+     <button onClick={()=>{if(confirm("Discard your draft and load the latest version?"))acceptLatest()}}>Use latest</button>
+     <button onClick={()=>{setBase(latest);say("Draft kept. Save to replace the latest entry privately.")}}>Keep my draft</button>
+   </div>}
+   <button className={s.save} disabled={changed||!ready||!dirty||(!note.trim()&&!mood)} onClick={()=>save()}>Save check-in</button>
+   {saved&&<button disabled={changed} onClick={()=>save(true)}>Delete entry</button>}
    {cloud&&update&&saved&&cloud.pair&&<button disabled={dirty} onClick={()=>{
       if(saved.shared||confirm("Share this saved mood and note with connection "+cloud.pair?.slice(0,8)+"? They may keep a copy even if you stop sharing."))void update(saved.shared?"hide":"share",{day,rev:saved.rev,pair:cloud.pair});
    }}>{saved.shared?"Stop sharing":"Share this entry"}</button>}

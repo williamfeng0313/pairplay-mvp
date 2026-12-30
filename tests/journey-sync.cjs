@@ -2,7 +2,7 @@ const {DatabaseSync}=require("node:sqlite"),ts=require("typescript"),fs=require(
 const {NextRequest}=require("next/server")
 const db=new DatabaseSync(":memory:")
 const d1={
- prepare(q){let args=[];const stmt=db.prepare(q);return {bind(...a){args=a;return this},run(){return {meta:stmt.run(...args)}},batch(){return stmt.columns().length?{results:stmt.all(...args)}:this.run()}}},
+ prepare(q){let args=[];const stmt=db.prepare(q);return {bind(...a){args=a;return this},all(){return {results:stmt.all(...args)}},run(){return {meta:stmt.run(...args)}},batch(){return stmt.columns().length?{results:stmt.all(...args)}:this.run()}}},
  batch(stmts){db.exec("BEGIN");try{const out=stmts.map(s=>s.batch());db.exec("COMMIT");return out}catch(e){db.exec("ROLLBACK");throw e}}
 }
 const out={}
@@ -28,18 +28,31 @@ const received=async id=>(await call(id)).received.length
  await call("b","join",{code},400)
  const {pair}=await call("a")
  assert(pair);assert.equal(await received("b"),0)
+ const watch=async(id,change)=>{
+   const version=(await call(id)).version
+   const waiting=call(id,"watch",{version})
+   await new Promise(r=>setTimeout(r,80))
+   await change()
+   assert.deepEqual(await waiting,{changed:true})
+   assert.notEqual((await call(id)).version,version)
+ }
+ await call("b","watch",{version:"bad"},400)
+ await call("b","watch",{version:(await call("a")).version,account:"a"},401)
+ const hidden=(await call("b")).version
+ await watch("a",async()=>call("a","save",{...entry,note:"private edit",rev:(await first("a")).rev}))
+ assert.equal((await call("b")).version,hidden)
  const share=async id=>call(id,"share",{pair,rev:(await first(id)).rev,day:0})
- await share("a")
+ await watch("b",()=>share("a"))
  assert.equal(await received("b"),1);assert.equal(await received("c"),0)
  await call("c","delete",{day:0,rev:(await first("a")).rev},409)
- await call("a","hide",{day:0,rev:(await first("a")).rev})
+ await watch("b",async()=>call("a","hide",{day:0,rev:(await first("a")).rev}))
  assert.equal(await received("b"),0)
  await share("a")
  await call("a","save",{...entry,rev:(await first("a")).rev,note:"edited"})
  assert.equal(await received("b"),0)
  await call("b","save",entry);await share("b");await share("a")
  assert.equal(await received("a"),1)
- await call("b","disconnect",{pair})
+ await watch("a",()=>call("b","disconnect",{pair}))
  assert.equal(await received("a")+await received("b"),0)
  const inv=await call("c","invite",{email:"a@test.com"})
  await call("a","join",{code:inv.code})
@@ -47,5 +60,5 @@ const received=async id=>(await call(id)).received.length
  await call("a","share",{day:0,rev:(await first("a")).rev,pair},409)
  await call("a","delete",{day:0,rev:(await first("a")).rev})
  assert.equal(await first("a"),undefined)
- console.log("PASS private sync, conflicts, verified recipient, bidirectional sharing, revocation, editing, unlink, new partner isolation and deletion")
+ console.log("PASS live watch, private sync, conflicts, verified recipient, bidirectional sharing, revocation, editing, unlink, new partner isolation and deletion")
 })()

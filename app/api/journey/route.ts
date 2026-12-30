@@ -29,15 +29,36 @@ export async function POST(req:NextRequest){
    const db=(getCloudflareContext().env as unknown as {DAILY_DB:D1Database}).DAILY_DB;
    const sql=(q:string,...args:(string|number|null)[])=>db.prepare(q).bind(...args);
    const now=Date.now();
+   // Derive a revision only from rows this verified viewer may see.
+   const revision=()=>sql(`WITH link AS (
+     SELECT id,b IS NOT NULL linked,CASE WHEN a=? THEN b ELSE a END partner
+     FROM journey_pairs WHERE (a=? AND (b IS NOT NULL OR expires>?)) OR b=?
+   )
+   SELECT 'link:'||id||':'||linked stamp FROM link
+   UNION ALL SELECT 'mine:'||rev FROM journey_entries WHERE owner=?
+   UNION ALL SELECT 'shared:'||e.rev FROM link l JOIN journey_entries e
+     ON e.owner=l.partner AND e.shared=l.id WHERE l.linked=1
+   ORDER BY stamp`,uid,uid,Date.now(),uid,uid);
+   const stamp=(rows:Record<string,unknown>[])=>hash(JSON.stringify(rows.map(r=>r.stamp)));
+   if(action==="watch"){
+     if(typeof data.version!=="string"||!/^([a-f0-9]{64})$/.test(data.version))return fail("Invalid version.");
+     for(let i=0;i<9;i++){
+       if(i)await new Promise(resolve=>setTimeout(resolve,1500));
+       if(req.signal.aborted)break;
+       const current=await revision().all<Record<string,unknown>>();
+       if(stamp(current.results)!==data.version)return reply({changed:true});
+     }
+     return reply({changed:false});
+   }
    if(action==="load"){
      await db.batch(schema.map(q=>db.prepare(q)));
-     const [connection,mine,theirs]=await db.batch<Record<string,unknown>>([
+     const [connection,mine,theirs,versions]=await db.batch<Record<string,unknown>>([
        sql("SELECT id,b IS NOT NULL AS linked FROM journey_pairs WHERE (a=? AND (b IS NOT NULL OR expires>?)) OR b=?",uid,now,uid),
        sql("SELECT day,mood,note,date,rev,shared FROM journey_entries WHERE owner=?",uid),
-       sql("SELECT e.day,e.mood,e.note,e.date FROM journey_pairs p JOIN journey_entries e ON e.shared=p.id AND e.owner=CASE WHEN p.a=? THEN p.b ELSE p.a END WHERE p.b IS NOT NULL AND (p.a=? OR p.b=?) ORDER BY e.date DESC",uid,uid,uid)
+       sql("SELECT e.day,e.mood,e.note,e.date FROM journey_pairs p JOIN journey_entries e ON e.shared=p.id AND e.owner=CASE WHEN p.a=? THEN p.b ELSE p.a END WHERE p.b IS NOT NULL AND (p.a=? OR p.b=?) ORDER BY e.date DESC",uid,uid,uid),revision()
      ]);
      const link=connection.results[0];
-     return reply({account:uid,email:user.email,pair:link?.linked?link.id:null,pending:link&&!link.linked?link.id:null,
+     return reply({version:stamp(versions.results),account:uid,email:user.email,pair:link?.linked?link.id:null,pending:link&&!link.linked?link.id:null,
        entries:mine.results.map(e=>({...e,shared:!!link?.linked&&e.shared===link.id})),received:theirs.results});
    }
    if(action==="invite"){
